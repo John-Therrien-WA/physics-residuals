@@ -1,0 +1,35 @@
+quantity: Muon anomalous magnetic moment
+symbol: a_mu
+unit: 10^-11
+order: listed
+methods:
+  experiment: Measured
+  theory: Standard Model prediction
+points:
+  - label: Fermilab final result, 2025
+    value: 116592070.5
+    err: 14.8
+    method: experiment
+    year: 2025
+    note: Published as 116 592 0705(148) x 10^-12.
+    source: Muon g-2 Collaboration, arXiv:2506.03069
+    url: https://arxiv.org/abs/2506.03069
+    verified: false
+  - label: Experimental world average, 2025
+    value: 116592071.5
+    err: 14.5
+    method: experiment
+    year: 2025
+    note: Published as 116 592 0715(145) x 10^-12.
+    source: Muon g-2 Collaboration, arXiv:2506.03069
+    url: https://arxiv.org/abs/2506.03069
+    verified: false
+  - label: Theory Initiative White Paper 2025 (lattice-based)
+    value: 116592033
+    err: 62
+    method: theory
+    year: 2025
+    note: Uses lattice QCD for the leading hadronic vacuum polarization.
+    source: Muon g-2 Theory Initiative, arXiv:2505.21476
+    url: https://arxiv.org/abs/2505.21476
+    verified: false

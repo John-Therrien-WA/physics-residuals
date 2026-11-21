@@ -1,0 +1,80 @@
+quantity: Hubble constant
+symbol: H0
+unit: km/s/Mpc
+order: listed
+methods:
+  early: Inferred from the early universe (CMB)
+  ladder: Measured with a distance ladder
+  lensing: Measured with gravitational lens time delays
+reference_band:
+  label: Planck + ACT DR6 + SPT-3G
+  value: 67.19
+  err: 0.38
+points:
+  - label: SPT-3G D1 alone
+    value: 66.66
+    err: 0.60
+    method: early
+    year: 2025
+    source: SPT-3G D1, arXiv:2506.20707
+    url: https://arxiv.org/pdf/2506.20707
+    verified: false
+  - label: SPT-3G + ACT
+    value: 66.59
+    err: 0.46
+    method: early
+    year: 2025
+    source: SPT-3G D1, arXiv:2506.20707
+    url: https://arxiv.org/pdf/2506.20707
+    verified: false
+  - label: Planck + ACT DR6 + SPT-3G
+    value: 67.19
+    err: 0.38
+    method: early
+    year: 2025
+    note: Same value as the shaded band.
+    source: SPT-3G D1, arXiv:2506.20707
+    url: https://arxiv.org/pdf/2506.20707
+    verified: false
+  - label: CCHP, JAGB stars (JWST only)
+    value: 67.80
+    err: 2.72
+    method: ladder
+    year: 2024
+    note: Quoted as 2.17 (stat) and 1.64 (sys). The bar is their quadrature sum, computed by the atlas.
+    source: Freedman et al., arXiv:2408.06153
+    url: https://arxiv.org/abs/2408.06153
+    verified: false
+  - label: CCHP, TRGB stars (JWST only)
+    value: 68.81
+    err: 2.22
+    method: ladder
+    year: 2024
+    note: Quoted as 1.79 (stat) and 1.32 (sys). The bar is their quadrature sum, computed by the atlas.
+    source: Freedman et al., arXiv:2408.06153
+    url: https://arxiv.org/abs/2408.06153
+    verified: false
+  - label: CCHP, TRGB stars (HST + JWST)
+    value: 70.39
+    err: 1.94
+    method: ladder
+    year: 2024
+    note: Quoted as 1.22 (stat), 1.33 (sys) and 0.70 (supernova scatter). The bar is their quadrature sum, computed by the atlas.
+    source: Freedman et al., arXiv:2408.06153
+    url: https://arxiv.org/abs/2408.06153
+    verified: false
+  - label: SH0ES, Cepheids and supernovae
+    value: 73.17
+    err: 0.86
+    method: ladder
+    note: Value as quoted in the SPT-3G paper, not read from a SH0ES paper.
+    source: Quoted in SPT-3G D1, arXiv:2506.20707
+    url: https://arxiv.org/pdf/2506.20707
+    verified: false
+  - label: TDCOSMO, lensed quasars
+    value: 71.6
+    method: lensing
+    note: Rounded value from a news report. Uncertainty not sourced.
+    source: Physics World, Cosmic conflict continues
+    url: https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/
+    verified: false

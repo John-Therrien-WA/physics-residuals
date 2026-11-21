@@ -1,0 +1,57 @@
+quantity: W boson mass
+symbol: m_W
+unit: GeV
+order: listed
+methods:
+  lhc: Large Hadron Collider experiments
+  tevatron: Tevatron experiments
+  average: Combination
+reference_band:
+  label: Standard Model fit
+  value: 80.355
+  err: 0.006
+points:
+  - label: LHCb
+    value: 80.354
+    err: 0.032
+    method: lhc
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false
+  - label: ATLAS
+    value: 80.3665
+    err: 0.0159
+    method: lhc
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false
+  - label: CMS
+    value: 80.3602
+    err: 0.0099
+    method: lhc
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false
+  - label: D0
+    value: 80.383
+    err: 0.023
+    method: tevatron
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false
+  - label: CDF
+    value: 80.4335
+    err: 0.0094
+    method: tevatron
+    note: Excluded from the world average.
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false
+  - label: World average, excluding CDF
+    value: 80.357
+    err: 0.006
+    method: average
+    year: 2026
+    source: PDG 2026, W mass review
+    url: https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf
+    verified: false

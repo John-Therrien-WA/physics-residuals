@@ -1,0 +1,35 @@
+quantity: Estimated vacuum energy density compared with the observed value
+unit: orders of magnitude
+order: listed
+methods:
+  cutoff: Hard momentum cutoff
+  covariant: Regularization that respects Lorentz covariance
+  partial: One known contribution only
+points:
+  - label: Planck-scale momentum cutoff
+    value: 120
+    method: cutoff
+    note: The famous figure. The cutoff violates Lorentz covariance.
+    source: Wikipedia, Cosmological constant problem
+    url: https://en.wikipedia.org/wiki/Cosmological_constant_problem
+    verified: false
+  - label: Dimensional regularization
+    value: 55
+    method: covariant
+    note: Given as roughly 55 or 56.
+    source: Wikipedia, Cosmological constant problem
+    url: https://en.wikipedia.org/wiki/Cosmological_constant_problem
+    verified: false
+  - label: Martin's estimate of the theoretical scale
+    value: 55
+    method: covariant
+    note: Theoretical scale of about 10^8 GeV^4, read through a search summary.
+    source: Martin 2012, arXiv:1205.3365
+    url: https://arxiv.org/abs/1205.3365
+    verified: false
+  - label: Electroweak vacuum only
+    value: 55
+    method: partial
+    source: Wikipedia, Cosmological constant problem
+    url: https://en.wikipedia.org/wiki/Cosmological_constant_problem
+    verified: false

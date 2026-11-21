@@ -1,0 +1,31 @@
+quantity: Proton charge radius
+symbol: r_p
+unit: fm
+order: year
+methods:
+  electronic: Measured with electrons (ordinary hydrogen, scattering)
+  muonic: Measured with muonic hydrogen
+points:
+  - label: Older electronic value
+    value: 0.876
+    method: electronic
+    note: The value accepted before 2010. Year and uncertainty not sourced.
+    source: Physics World, Has the proton radius puzzle been solved at last
+    url: https://physicsworld.com/a/has-the-proton-radius-puzzle-been-solved-at-last
+    verified: false
+  - label: Muonic hydrogen, 2010
+    value: 0.84
+    method: muonic
+    year: 2010
+    note: Rounded value from a news report. Uncertainty not sourced.
+    source: Physics World, Has the proton radius puzzle been solved at last
+    url: https://physicsworld.com/a/has-the-proton-radius-puzzle-been-solved-at-last
+    verified: false
+  - label: MPQ hydrogen 2S-6P spectroscopy, 2026
+    value: 0.8406
+    err: 0.0015
+    method: electronic
+    year: 2026
+    source: Max Planck Institute of Quantum Optics, news release
+    url: https://www.mpq.mpg.de/7224282/02-precision-to-the-thirteenth-decimal-place
+    verified: false

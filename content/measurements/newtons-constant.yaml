@@ -1,0 +1,15 @@
+quantity: Newtonian constant of gravitation
+symbol: G
+unit: 10^-11 m^3 kg^-1 s^-2
+order: listed
+methods:
+  torsion: Torsion balance
+points:
+  - label: NIST repeat of the BIPM experiment, 2026
+    value: 6.67387
+    method: torsion
+    year: 2026
+    note: From press coverage. Primary paper not located and uncertainty not sourced, so no bar is drawn.
+    source: AccuWeather space news, A new experiment deepens the mystery over big G
+    url: https://www.accuweather.com/en/space-news/a-new-experiment-deepens-the-mystery-over-gravitational-constant-big-g/1889895
+    verified: false
