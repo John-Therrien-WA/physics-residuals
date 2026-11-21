@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { FAMILIES, KINDS, RELATIONS, STANDINGS } from '../lib/taxonomy';
+import { STANDING_GLYPH } from '../lib/site';
+---
+<Base title="How to read it">
+  <h1>How to read the atlas</h1>
+  <div class="prose">
+    <p>
+      The atlas collects the places where physics does not fit together, so that the edges of what is understood
+      can be seen in one view. An entry is included when the clash can be written down as specific statements
+      that cannot all hold, or as a well-established observation that no accepted theory accounts for.
+    </p>
+
+    <h2>Kinds of conflict</h2>
+    <p>
+      The rows of the board are six families. This classification is the atlas's own synthesis, not an
+      established scheme, and many entries are classified differently by different authors. Where that is so,
+      the entry says it.
+    </p>
+    <dl>
+      {Object.entries(FAMILIES).map(([key, f]) => (
+        <>
+          <dt>{f.label}</dt>
+          <dd>
+            {f.blurb}
+            <span class="muted"> Kinds: {Object.values(KINDS).filter((k) => k.family === key).map((k) => k.label.toLowerCase()).join(', ')}.</span>
+          </dd>
+        </>
+      ))}
+    </dl>
+
+    <h2>Standing</h2>
+    <ul>
+      {Object.entries(STANDINGS).map(([k, label]) => <li>{STANDING_GLYPH[k]} {label}</li>)}
+    </ul>
+
+    <h2>Verification marks</h2>
+    <p>
+      Anything marked <span class="unv">unverified</span>, and any hollow marker in a plot, is a value or a
+      citation that has not yet been checked against its primary source by the atlas. It is shown because a
+      visible gap is more useful than a hidden one. Treat it as a lead.
+    </p>
+
+    <h2>Connections</h2>
+    <p>
+      Links between entries come from a closed vocabulary: {Object.values(RELATIONS).map((r) => r.out).join('; ')}.
+      A solid line is a connection that a cited source draws. A dashed line is one the atlas draws itself.
+    </p>
+
+    <h2>Depth</h2>
+    <p>
+      Every entry is written in three cumulative layers. The Depth switch sets the layer for the whole site, and
+      each card on the board can be set to its own depth or skipped. Your choices stay in this browser. The
+      "Copy a link to my selection" button puts them in a link you can send to someone else.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .prose { max-width: 46rem; }
+  dt { font-weight: 600; margin-top: 0.75rem; }
+  dd { margin: 0; }
+</style>

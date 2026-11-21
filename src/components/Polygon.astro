@@ -1,0 +1,72 @@
+---
+// Statements that cannot all hold, drawn as the corners of a polygon.
+// Each corner names who gives it up; pointing at a corner shows what is kept.
+import { wrap } from '../lib/wrap';
+const { vertices, caption, alt } = Astro.props;
+const n = vertices.length;
+const W = 640, H = 430, cx = W / 2, cy = n === 3 ? 235 : 215, R = n === 3 ? 135 : 125;
+const pts = vertices.map((v, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const px = cx + R * Math.cos(a), py = cy + R * Math.sin(a);
+  const ux = Math.cos(a), uy = Math.sin(a);
+  const anchor = Math.abs(ux) < 0.3 ? 'middle' : ux > 0 ? 'start' : 'end';
+  const lines = wrap(v.label, anchor === 'middle' ? 34 : 20);
+  const drop = wrap(`given up by ${v.dropped_by}`, anchor === 'middle' ? 40 : 22);
+  const rows = lines.length + drop.length;
+  // Labels sit outside the corner: above the top one, below or beside the others.
+  const lx = px + ux * 16;
+  const ly = uy < -0.3 ? py - 14 - (rows - 1) * 17 : uy > 0.3 ? py + 28 : py - ((rows - 1) * 17) / 2 + 5;
+  return { ...v, i, px, py, lx, ly, anchor, lines, drop };
+});
+const edges = [];
+for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) edges.push({ a, b });
+const uid = 'pg' + Math.random().toString(36).slice(2, 8);
+const css = pts
+  .map(
+    ({ i }) => `
+#${uid}:has(.v[data-i="${i}"]:is(:hover,:focus)) .e:not([data-a="${i}"]):not([data-b="${i}"]) { stroke: var(--series-1); stroke-width: 4; }
+#${uid}:has(.v[data-i="${i}"]:is(:hover,:focus)) .e:is([data-a="${i}"],[data-b="${i}"]) { stroke-dasharray: 3 6; opacity: 0.5; }
+#${uid}:has(.v[data-i="${i}"]:is(:hover,:focus)) .v:not([data-i="${i}"]) circle { fill: var(--series-1); stroke: var(--series-1); }
+#${uid}:has(.v[data-i="${i}"]:is(:hover,:focus)) .v[data-i="${i}"] circle { fill: var(--surface); stroke: var(--series-2); stroke-dasharray: 3 3; }`,
+  )
+  .join('');
+---
+<figure class="polygon">
+  <svg id={uid} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
+    {edges.map((e) => (
+      <line class="e" data-a={e.a} data-b={e.b} x1={pts[e.a].px} y1={pts[e.a].py} x2={pts[e.b].px} y2={pts[e.b].py} />
+    ))}
+    <text class="mid" x={cx} y={cy + (n === 3 ? 28 : 0)} text-anchor="middle">
+      <tspan x={cx}>cannot</tspan><tspan x={cx} dy="17">all hold</tspan>
+    </text>
+    {pts.map((p) => (
+      <g class="v" data-i={p.i} tabindex="0">
+        <circle cx={p.px} cy={p.py} r="30" class="hit" />
+        <circle cx={p.px} cy={p.py} r="9" />
+        <text x={p.lx} y={p.ly} text-anchor={p.anchor}>
+          {p.lines.map((l, k) => <tspan x={p.lx} dy={k ? 17 : 0} class="claim">{l}</tspan>)}
+          {p.drop.map((l) => <tspan x={p.lx} dy="17" class="drop">{l}</tspan>)}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <style set:html={css}></style>
+  <p class="hint muted">Point at or tab to a corner to see what a position keeps when it gives that statement up.</p>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .polygon { border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.5rem 1rem; }
+  svg { display: block; width: 100%; max-width: 640px; margin: 0 auto; height: auto; }
+  .e { stroke: var(--text-3); stroke-width: 2; transition: stroke 0.15s; }
+  .v { cursor: pointer; outline: none; }
+  .v circle { fill: var(--text); stroke: var(--text); stroke-width: 2.5; transition: fill 0.15s; }
+  .v .hit { fill: transparent; stroke: none; }
+  .v:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
+  .claim { fill: var(--text); font: 600 14px var(--font); }
+  .drop { fill: var(--text-2); font: 13px var(--font); }
+  .mid { fill: var(--text-3); font: 13px var(--font); }
+  .hint { font-size: 0.8rem; text-align: center; margin: 0.25rem 0 0; }
+  figcaption { padding: 0 0.5rem; }
+  @media (prefers-reduced-motion: reduce) { .e, .v circle { transition: none; } }
+</style>

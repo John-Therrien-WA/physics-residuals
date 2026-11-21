@@ -1,0 +1,127 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Whisker from '../../components/Whisker.astro';
+import Polygon from '../../components/Polygon.astro';
+import Neighbourhood from '../../components/Neighbourhood.astro';
+import { FAMILIES, KINDS, REGIONS, STANDINGS, TRENDS, RELATIONS } from '../../lib/taxonomy';
+import { href, STANDING_GLYPH, TREND_GLYPH } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('entries');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const byId = Object.fromEntries(all.map((e) => [e.id, e]));
+const name = (e) => e.data.short_title ?? e.data.title;
+
+// Each edge is stored once; the inverse is derived here.
+const links = [];
+for (const r of d.relations) {
+  const t = byId[r.target];
+  if (!t) throw new Error(`${entry.id}: relation target "${r.target}" does not exist`);
+  links.push({ slug: t.id, title: name(t), phrase: RELATIONS[r.type].out, note: r.note, provenance: r.provenance, reference: r.reference });
+}
+for (const other of all) {
+  for (const r of other.data.relations) {
+    if (r.target === entry.id) links.push({ slug: other.id, title: name(other), phrase: RELATIONS[r.type].back, note: r.note, provenance: r.provenance, reference: r.reference });
+  }
+}
+
+// Verification tally across everything this entry sources.
+let points = [];
+if (d.figure?.type === 'whisker') points = (await getEntry('measurements', d.figure.data))?.data.points ?? [];
+const items = [...d.references, ...points, ...(d.headline ? [d.headline] : [])];
+const unchecked = items.filter((i) => !i.verified).length;
+---
+<Base title={d.title} description={d.summary} slug={entry.id}>
+  <p class="crumbs muted">
+    <a href={href('/')}>The board</a> / {FAMILIES[d.family].label} / {REGIONS[d.region]}
+  </p>
+  <h1>{d.title}</h1>
+  <p class="summary">{d.summary}</p>
+  <p class="meta">
+    <span class="chip">{KINDS[d.kind].label}</span>
+    <span class="chip">{STANDING_GLYPH[d.standing]} {STANDINGS[d.standing]}</span>
+    {d.trend && <span class="chip">{TREND_GLYPH[d.trend]} {TRENDS[d.trend]}</span>}
+    {d.headline && <span class="chip" title={d.headline.basis}>{d.headline.value}{!d.headline.verified && <span class="unv"> unverified</span>}</span>}
+    {d.first_noted && <span class="chip">since {d.first_noted}</span>}
+  </p>
+
+  {d.figure?.type === 'whisker' && <Whisker {...d.figure} />}
+  {d.figure?.type === 'polygon' && <Polygon {...d.figure} />}
+
+  <section class="clash">
+    <h2>{d.family === 'unexplained' ? 'What is seen, and what is missing' : 'What cannot all be true'}</h2>
+    <ol>
+      {d.propositions.map((p) => <li>{p}</li>)}
+    </ol>
+    {d.resolution && <p class="resolution"><strong>How it ended.</strong> {d.resolution}</p>}
+  </section>
+
+  <section class="prose">
+    <Content />
+  </section>
+
+  {d.depends_on.length > 0 && (
+    <section data-level="2">
+      <h2>What the headline number assumes</h2>
+      <ul>{d.depends_on.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  )}
+
+  {d.kind_alternatives.length > 0 && (
+    <section data-level="2">
+      <h2>Also classified as</h2>
+      <ul>
+        {d.kind_alternatives.map((k) => <li><strong>{KINDS[k.kind].label}.</strong> {k.note}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {links.length > 0 && (
+    <section>
+      <h2>How it connects</h2>
+      <Neighbourhood centre={name(entry)} links={links} />
+      <ul class="links">
+        {links.map((l) => (
+          <li>
+            <span class="muted">{l.phrase}</span> <a href={href(`/entries/${l.slug}/`)}>{l.title}</a>: {l.note}
+            <span class="chip">{l.provenance === 'literature' ? `source: ${l.reference ?? 'cited'}` : 'atlas link'}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section>
+    <h2>Sources</h2>
+    {unchecked > 0 && (
+      <p class="notice">
+        {unchecked} of {items.length} sourced items on this page have not yet been checked against their primary
+        sources. They are marked <span class="unv">unverified</span>.
+      </p>
+    )}
+    <ul class="refs">
+      {d.references.map((r) => (
+        <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}{!r.verified && <span class="unv"> unverified</span>}</li>
+      ))}
+    </ul>
+    <p class="muted small">Last reviewed {d.last_reviewed.toISOString().slice(0, 10)}.</p>
+  </section>
+</Base>
+
+<style>
+  .crumbs { font-size: 0.85rem; margin: 0.5rem 0 0; }
+  .summary { font-size: 1.15rem; max-width: 46rem; margin: 0 0 0.6rem; color: var(--text-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1rem; }
+  .clash ol { max-width: 46rem; padding-left: 1.25rem; }
+  .clash li { margin: 0.3rem 0; font-weight: 500; }
+  .resolution { max-width: 46rem; background: var(--surface-2); padding: 0.75rem 1rem; border-radius: 8px; }
+  section[data-level] ul, .links, .refs { max-width: 46rem; padding-left: 1.25rem; }
+  .links li, .refs li { margin: 0.35rem 0; }
+  .notice { max-width: 46rem; border: 1px dashed var(--text-3); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+  .small { font-size: 0.8rem; }
+</style>

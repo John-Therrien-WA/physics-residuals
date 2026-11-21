@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { FAMILIES, KINDS, REGIONS, STANDINGS, TRENDS, LEVELS } from '../lib/taxonomy';
+import { href, STANDING_GLYPH, TREND_GLYPH } from '../lib/site';
+
+const all = (await getCollection('entries')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const regions = Object.keys(REGIONS).filter((r) => all.some((e) => e.data.region === r));
+const standings = Object.keys(STANDINGS).filter((s) => all.some((e) => e.data.standing === s));
+const families = Object.keys(FAMILIES);
+---
+<Base description="A map of the places where physics disagrees with itself.">
+  <h1>Where physics is at odds with itself</h1>
+  <p class="lede">
+    Every card is one place where measurements, theories or interpretations do not fit together.
+    {all.length} so far. Rows are kinds of conflict.
+  </p>
+
+  <form class="filters" data-filters>
+    <fieldset>
+      <legend>Field</legend>
+      {regions.map((r) => <label><input type="checkbox" name="region" value={r} /><span>{REGIONS[r]}</span></label>)}
+    </fieldset>
+    <fieldset>
+      <legend>Standing</legend>
+      {standings.map((s) => <label><input type="checkbox" name="standing" value={s} /><span>{STANDING_GLYPH[s]} {STANDINGS[s]}</span></label>)}
+    </fieldset>
+    <p class="tools">
+      <button type="button" data-share>Copy a link to my selection</button>
+      <button type="reset" data-reset>Reset</button>
+      <span class="muted" data-share-status role="status"></span>
+    </p>
+  </form>
+
+  {families.map((f) => {
+    const members = all.filter((e) => e.data.family === f);
+    return (
+      <section class="family" data-family={f}>
+        <header>
+          <h2>{FAMILIES[f].label}</h2>
+          <p class="muted">{FAMILIES[f].blurb}</p>
+        </header>
+        {members.length === 0 && <p class="empty muted">No entries written yet.</p>}
+        <div class="cards">
+          {members.map((e) => (
+            <article class="card" data-slug={e.id} data-region={e.data.region} data-standing={e.data.standing}>
+              <h3><a href={href(`/entries/${e.id}/`)}>{e.data.short_title ?? e.data.title}</a></h3>
+              <p class="sum">{e.data.summary}</p>
+              <p class="chips">
+                <span class="chip">{STANDING_GLYPH[e.data.standing]} {STANDINGS[e.data.standing]}</span>
+                {e.data.trend && <span class="chip">{TREND_GLYPH[e.data.trend]} {TRENDS[e.data.trend]}</span>}
+                {e.data.headline && <span class="chip">{e.data.headline.value}</span>}
+              </p>
+              <p class="foot">
+                <span class="muted">{REGIONS[e.data.region]} · {KINDS[e.data.kind].label}</span>
+                <label class="pick">
+                  <span class="muted">Depth</span>
+                  <select data-pick aria-label={`Depth for ${e.data.title}`}>
+                    <option value="">as set above</option>
+                    {Object.entries(LEVELS).map(([n, l]) => <option value={n}>{l}</option>)}
+                    <option value="0">skip</option>
+                  </select>
+                </label>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <script is:inline>
+    (function () {
+      var form = document.querySelector('[data-filters]');
+      var cards = [].slice.call(document.querySelectorAll('.card'));
+      function checked(name) {
+        return [].slice.call(form.querySelectorAll('input[name=' + name + ']:checked')).map(function (i) { return i.value; });
+      }
+      function filter() {
+        var r = checked('region'), s = checked('standing');
+        cards.forEach(function (c) {
+          var ok = (!r.length || r.indexOf(c.dataset.region) > -1) && (!s.length || s.indexOf(c.dataset.standing) > -1);
+          c.hidden = !ok;
+        });
+        document.querySelectorAll('.family').forEach(function (f) {
+          var any = f.querySelector('.card:not([hidden])');
+          f.classList.toggle('dim', !any && !!f.querySelector('.card'));
+        });
+      }
+      function paint() {
+        var p = window.atlas.get();
+        cards.forEach(function (c) {
+          var v = p.t[c.dataset.slug];
+          c.querySelector('[data-pick]').value = v === undefined ? '' : String(v);
+          c.classList.toggle('skipped', v === 0);
+        });
+      }
+      form.addEventListener('change', filter);
+      form.addEventListener('reset', function () {
+        var p = window.atlas.get(); p.t = {}; window.atlas.set(p);
+        setTimeout(filter, 0);
+      });
+      document.addEventListener('change', function (e) {
+        if (!e.target.matches('[data-pick]')) return;
+        var p = window.atlas.get(), slug = e.target.closest('.card').dataset.slug;
+        if (e.target.value === '') delete p.t[slug]; else p.t[slug] = +e.target.value;
+        window.atlas.set(p);
+      });
+      form.querySelector('[data-share]').addEventListener('click', function () {
+        var link = window.atlas.link(), status = form.querySelector('[data-share-status]');
+        function done(ok) { status.textContent = ok ? 'Link copied.' : link; }
+        if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      });
+      document.addEventListener('atlas:prefs', paint);
+      paint(); filter();
+    })();
+  </script>
+</Base>
+
+<style>
+  .lede { max-width: 46rem; color: var(--text-2); font-size: 1.05rem; }
+  .filters { display: grid; gap: 0.6rem; margin: 1.25rem 0 0.5rem; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 10px; }
+  .filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .filters legend { float: left; width: 5rem; font-size: 0.8rem; color: var(--text-2); padding: 0; }
+  .filters label { cursor: pointer; font-size: 0.85rem; }
+  .filters input { position: absolute; opacity: 0; }
+  .filters label span { display: inline-block; padding: 0.15rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .filters input:checked + span { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .filters input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tools { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.85rem; }
+  button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+  .family { margin-top: 1.75rem; }
+  .family header { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+  .family h2 { margin: 0; }
+  .family header p { margin: 0; font-size: 0.9rem; }
+  .family.dim { opacity: 0.45; }
+  .empty { font-size: 0.9rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .card[hidden] { display: none; }
+  .card.skipped { opacity: 0.45; }
+  .card h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+  .card h3 a { color: var(--text); }
+  .card p { margin: 0; }
+  .sum { font-size: 0.88rem; color: var(--text-2); flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; align-items: center; font-size: 0.78rem; }
+  .pick { display: inline-flex; gap: 0.35rem; align-items: center; }
+  select { font: inherit; font-size: 0.78rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 0.1rem 0.25rem; }
+</style>

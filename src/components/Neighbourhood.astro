@@ -1,0 +1,58 @@
+---
+// The entry at the centre, its directly related entries around it.
+// Solid line: a cited source draws the link. Dashed: the atlas draws it.
+import { wrap } from '../lib/wrap';
+import { href } from '../lib/site';
+const { centre, links } = Astro.props; // links: [{slug, title, phrase, provenance}]
+const n = links.length;
+const W = 680, H = n > 4 ? 420 : 340, cx = W / 2, cy = H / 2, rx = 235, ry = H / 2 - 52;
+const nodes = links.map((l, i) => {
+  const a = -Math.PI / 2 + ((i + (n % 2 ? 0 : 0.5)) * 2 * Math.PI) / n;
+  return { ...l, x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), lines: wrap(l.title, 18).slice(0, 3) };
+});
+const cLines = wrap(centre, 18).slice(0, 3);
+---
+<figure class="hood">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${centre} and the ${n} entries it is directly related to`}>
+    {nodes.map((d) => (
+      <g>
+        <line x1={cx} y1={cy} x2={d.x} y2={d.y} class={d.provenance} />
+        <text class="rel" x={(cx + d.x) / 2} y={(cy + d.y) / 2 + 4} text-anchor="middle">{d.phrase}</text>
+      </g>
+    ))}
+    <g class="node centre">
+      <rect x={cx - 80} y={cy - 32} width="160" height="64" rx="10" />
+      <text x={cx} y={cy - (cLines.length - 1) * 8 + 5} text-anchor="middle">
+        {cLines.map((l, k) => <tspan x={cx} dy={k ? 16 : 0}>{l}</tspan>)}
+      </text>
+    </g>
+    {nodes.map((d) => (
+      <a href={href(`/entries/${d.slug}/`)} class="node">
+        <rect x={d.x - 78} y={d.y - 30} width="156" height="60" rx="10" />
+        <text x={d.x} y={d.y - (d.lines.length - 1) * 8 + 5} text-anchor="middle">
+          {d.lines.map((l, k) => <tspan x={d.x} dy={k ? 16 : 0}>{l}</tspan>)}
+        </text>
+      </a>
+    ))}
+  </svg>
+  <p class="key muted">
+    <svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="literature" /></svg> link drawn by a cited source
+    <svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="editorial" /></svg> link drawn by this atlas
+  </p>
+</figure>
+
+<style>
+  svg { max-width: 100%; height: auto; }
+  figure > svg { display: block; width: 100%; max-width: 680px; }
+  line { stroke: var(--text-3); stroke-width: 1.75; }
+  line.editorial { stroke-dasharray: 5 5; }
+  .rel { font: 12px var(--font); fill: var(--text-2); paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+  .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .node text { font: 13px var(--font); fill: var(--text); }
+  .node.centre rect { fill: var(--text); stroke: var(--text); }
+  .node.centre text { fill: var(--surface); font-weight: 600; }
+  a.node:hover rect, a.node:focus rect { stroke: var(--accent); stroke-width: 2.5; }
+  a.node text { fill: var(--accent); }
+  .key { font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; }
+  .key svg { margin-left: 0.5rem; }
+</style>

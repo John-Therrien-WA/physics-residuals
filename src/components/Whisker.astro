@@ -1,0 +1,126 @@
+---
+// One shared figure for every "several determinations of one number" entry.
+// Drawn at build time as plain HTML and CSS so it reads at rest and on a phone.
+import { getEntry } from 'astro:content';
+const { data, caption, alt } = Astro.props;
+const entry = await getEntry('measurements', data);
+if (!entry) throw new Error(`No measurements file for "${data}"`);
+const m = entry.data;
+
+const pts = [...m.points];
+if (m.order === 'year') pts.sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
+const lo = (p) => p.value - (p.err_minus ?? p.err ?? 0);
+const hi = (p) => p.value + (p.err_plus ?? p.err ?? 0);
+let min = Math.min(...pts.map(lo));
+let max = Math.max(...pts.map(hi));
+if (m.reference_band) {
+  min = Math.min(min, m.reference_band.value - m.reference_band.err);
+  max = Math.max(max, m.reference_band.value + m.reference_band.err);
+}
+const pad = (max - min || Math.abs(max) || 1) * 0.08;
+min -= pad;
+max += pad;
+const x = (v) => ((v - min) / (max - min)) * 100;
+
+function ticks(n = 5) {
+  const raw = (max - min) / n;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const f = raw / p;
+  const step = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p;
+  const out = [];
+  for (let t = Math.ceil(min / step) * step; t <= max + 1e-12; t += step) out.push(+t.toPrecision(12));
+  return out;
+}
+const tk = ticks();
+const methodKeys = Object.keys(m.methods);
+const slot = (k) => Math.min(methodKeys.indexOf(k), 2) + 1;
+const fmt = (p) => {
+  if (p.err != null) return `${p.value} ± ${p.err}`;
+  if (p.err_plus != null || p.err_minus != null) return `${p.value} +${p.err_plus ?? 0} / −${p.err_minus ?? 0}`;
+  return `${p.value}`;
+};
+const band = m.reference_band;
+const anyUnverified = pts.some((p) => !p.verified);
+---
+<figure class="whisker" role="group" aria-label={alt}>
+  <div class="head">
+    <strong>{m.quantity}{m.symbol && <span class="muted"> ({m.symbol})</span>}</strong>
+    <span class="muted">{m.unit}</span>
+  </div>
+  {methodKeys.length > 1 && (
+    <ul class="legend">
+      {methodKeys.map((k) => (
+        <li><i class={`sw s${slot(k)}`} />{m.methods[k]}</li>
+      ))}
+      {band && <li><i class="sw bandsw" />{band.label}</li>}
+    </ul>
+  )}
+  <div class="rows">
+    {pts.map((p) => (
+      <div class="row" title={[p.note, p.source, p.verified ? 'checked against the source' : 'not yet checked against the source'].filter(Boolean).join(' · ')}>
+        <div class="lab">
+          {p.url ? <a href={p.url}>{p.label}</a> : p.label}
+          <span class="val">{fmt(p)}{!p.verified && <span class="unv" title="Not yet checked against the primary source"> unverified</span>}</span>
+        </div>
+        <div class="track">
+          {tk.map((t) => <i class="grid" style={`left:${x(t)}%`} />)}
+          {band && <i class="band" style={`left:${x(band.value - band.err)}%;width:${x(band.value + band.err) - x(band.value - band.err)}%`} />}
+          {hi(p) > lo(p) && <i class={`bar s${slot(p.method)}`} style={`left:${x(lo(p))}%;width:${x(hi(p)) - x(lo(p))}%`} />}
+          <i class={`dot s${slot(p.method)} ${p.verified ? '' : 'hollow'}`} style={`left:${x(p.value)}%`} />
+        </div>
+      </div>
+    ))}
+    <div class="row axis" aria-hidden="true">
+      <div class="lab" />
+      <div class="track">
+        {tk.map((t) => <span class="tick" style={`left:${x(t)}%`}>{t}</span>)}
+      </div>
+    </div>
+  </div>
+  {anyUnverified && (
+    <p class="key muted"><i class="dot s1 hollow inline" /> hollow marker: value not yet checked against its primary source</p>
+  )}
+  <figcaption>{caption}</figcaption>
+  <details>
+    <summary>Data table</summary>
+    <table>
+      <thead><tr><th>Determination</th><th>Value ({m.unit})</th><th>Method</th><th>Source</th><th>Checked</th></tr></thead>
+      <tbody>
+        {pts.map((p) => (
+          <tr><td>{p.label}</td><td>{fmt(p)}</td><td>{m.methods[p.method] ?? p.method}</td><td>{p.url ? <a href={p.url}>{p.source}</a> : p.source}</td><td>{p.verified ? 'yes' : 'no'}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .whisker { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; background: var(--surface); }
+  .head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-2); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.4rem; }
+  .bandsw { border-radius: 2px; background: var(--band); width: 14px; }
+  .s1 { --c: var(--series-1); } .s2 { --c: var(--series-2); } .s3 { --c: var(--series-3); }
+  .sw.s1, .sw.s2, .sw.s3 { background: var(--c); }
+  .row { display: grid; grid-template-columns: minmax(7.5rem, 15rem) 1fr; gap: 0.75rem; align-items: center; }
+  .row:hover:not(.axis) { background: var(--surface-2); }
+  .lab { font-size: 0.85rem; line-height: 1.25; padding: 0.3rem 0; }
+  .lab a { color: var(--text); }
+  .val { display: block; color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+  .track { position: relative; height: 100%; min-height: 2.4rem; }
+  .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: 0.6; }
+  .band { position: absolute; top: 0; bottom: 0; background: var(--band); }
+  .bar { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--c); }
+  .bar::before, .bar::after { content: ''; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--c); }
+  .bar::before { left: 0; } .bar::after { right: 0; }
+  .dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); }
+  .dot.hollow { background: var(--surface); border: 2.5px solid var(--c); }
+  .dot.inline { position: static; display: inline-block; margin: 0 0.3rem -1px 0; box-shadow: none; }
+  .axis .track { min-height: 1.4rem; border-top: 1px solid var(--line); }
+  .tick { position: absolute; top: 0.2rem; transform: translateX(-50%); font-size: 0.75rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .key { font-size: 0.8rem; margin: 0.5rem 0 0; }
+  details { margin-top: 0.75rem; font-size: 0.85rem; }
+  summary { cursor: pointer; color: var(--text-2); }
+  table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 0.3rem 0.6rem 0.3rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
