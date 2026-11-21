@@ -5,10 +5,9 @@ family: measurement
 kind: measurement-tension
 region: nuclear
 standing: resolved
-trend: shrinking
 first_noted: 2010
 last_reviewed: 2026-11-21
-summary: Measurements with muons found the proton smaller than measurements with electrons had. Newer electron-based experiments agree with the smaller size, so the long-accepted value was wrong.
+summary: Measurements with muons found the proton smaller than measurements with electrons had, and newer electron-based experiments agree with the smaller size, so the long-accepted value was wrong.
 propositions:
   - Older experiments with ordinary hydrogen and electron scattering gave the proton's charge radius correctly.
   - Spectroscopy of muonic hydrogen gives the proton's charge radius correctly.

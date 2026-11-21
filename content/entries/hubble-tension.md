@@ -44,19 +44,19 @@ references:
   - label: SPT-3G D1 cosmology results, 2025 (source of the CMB values and the quoted SH0ES value)
     url: https://arxiv.org/pdf/2506.20707
     verified: false
-  - label: Freedman et al., CCHP status report with JWST, 2024
+  - label: Freedman et al. (CCHP), arXiv:2408.06153, 2024
     url: https://arxiv.org/abs/2408.06153
     verified: false
   - label: Physics World, Cosmic conflict continues
     url: https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/
     verified: false
-  - label: Pantos and Perivolaropoulos, sound-horizon-free measurements, 2026
+  - label: Pantos and Perivolaropoulos, arXiv:2601.00650, 2026
     url: https://arxiv.org/abs/2601.00650v1
     verified: false
-  - label: SPT-3G constraints on early dark energy, 2025
+  - label: arXiv:2507.23355, early dark energy constraints with SPT-3G D1
     url: https://www.arxiv.org/abs/2507.23355
     verified: false
-  - label: Cepheid-only measurement at 2 percent precision, 2026 revision
+  - label: arXiv:2509.09665, Cepheid-only measurement at 2 percent precision
     url: https://arxiv.org/abs/2509.09665
     verified: false
   - label: CosmoVerse white paper, 2025

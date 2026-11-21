@@ -10,7 +10,7 @@ region: particle
 standing: partly-resolved
 trend: shrinking
 last_reviewed: 2026-11-21
-summary: One very precise measurement of the W boson's mass sits far above the Standard Model prediction, while every other experiment agrees with it. The outlier has never been explained or withdrawn.
+summary: One very precise measurement of the W boson's mass sits far above the Standard Model prediction, while every other experiment agrees with it and the outlier has never been explained or withdrawn.
 propositions:
   - The Standard Model, with its other parameters fixed by measurement, predicts the W boson mass correctly.
   - The CDF measurement gives the W boson mass correctly within its published uncertainty.
@@ -19,7 +19,6 @@ headline:
   value: "7.2 sigma"
   basis: The CDF measurement, with its published uncertainty, against the Standard Model expectation, as stated in the PDG 2026 review.
   verified: false
-resolution: Independent measurements at the Large Hadron Collider agree with the prediction and with each other, and the world average now excludes CDF. No error has been identified in the CDF result and it has not been retracted.
 figure:
   type: whisker
   data: w-boson-mass

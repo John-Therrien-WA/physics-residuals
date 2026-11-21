@@ -21,7 +21,6 @@ headline:
   verified: false
 depends_on:
   - The hadronic vacuum polarization is taken from lattice QCD and not from electron-positron data.
-resolution: The measurement held while the Standard Model prediction moved to a lattice-based value in 2025. The earlier data-driven way of computing the same input still disagrees with the lattice, for reasons not yet understood.
 figure:
   type: whisker
   data: muon-g-2

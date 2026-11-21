@@ -119,6 +119,13 @@ const anyUnverified = pts.some((p) => !p.verified);
   .axis .track { min-height: 1.4rem; border-top: 1px solid var(--line); }
   .tick { position: absolute; top: 0.2rem; transform: translateX(-50%); font-size: 0.75rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
   .key { font-size: 0.8rem; margin: 0.5rem 0 0; }
+  @media (max-width: 40rem) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .lab { padding-bottom: 0; }
+    .val { display: inline; margin-left: 0.4rem; }
+    .track { min-height: 1.6rem; }
+    .axis .lab { display: none; }
+  }
   details { margin-top: 0.75rem; font-size: 0.85rem; }
   summary { cursor: pointer; color: var(--text-2); }
   table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; display: block; overflow-x: auto; }
