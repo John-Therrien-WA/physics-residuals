@@ -1,12 +1,14 @@
-# Physics at Odds
+# Residuals
 
-An atlas of the places where physics does not fit together: measurements that
+A residual is what is left over when the model has been subtracted from the
+data. Mercury's orbit left one, and it took a new theory of gravity to
+remove it. This is an atlas of the places where physics does not fit together: measurements that
 disagree, predictions that miss, phenomena nobody can explain, theories that
 contradict each other, and formalisms whose meaning is not agreed. The aim is
 to make the boundaries of physical understanding visible in one place, with
 figures doing most of the explaining.
 
-Working title, working draft. This folder is self-contained and is meant to
+A working draft. This folder is self-contained and is meant to
 become its own public repository.
 
 ## What is here

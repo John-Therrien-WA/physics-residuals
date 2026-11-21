@@ -15,6 +15,9 @@ const families = Object.keys(FAMILIES);
     Every card is one place where measurements, theories or interpretations do not fit together.{' '}
     {all.length} so far. Rows are kinds of conflict.
   </p>
+  <p class="why muted">
+    A residual is what is left over once the model has been subtracted from the data: the part that does not fit.
+  </p>
 
   <form class="filters" data-filters>
     <fieldset>
@@ -120,6 +123,7 @@ const families = Object.keys(FAMILIES);
 
 <style>
   .lede { max-width: 46rem; color: var(--text-2); font-size: 1.05rem; }
+  .why { max-width: 46rem; font-size: 0.9rem; margin-top: -0.5rem; }
   .filters { display: grid; gap: 0.6rem; margin: 1.25rem 0 0.5rem; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 10px; }
   .filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
   .filters legend { float: left; width: 5rem; font-size: 0.8rem; color: var(--text-2); padding: 0; }
