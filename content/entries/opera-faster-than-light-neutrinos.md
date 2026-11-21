@@ -41,13 +41,13 @@ Neutrinos are tiny particles that pass through solid rock almost as if it were n
 
 They seemed to arrive a tiny fraction of a second too early. Taken at face value, they had travelled faster than light, which Einstein's theory of relativity forbids.
 
-The team could not find a mistake, so they published and asked other physicists to check. A few months later they found the cause themselves: a cable that was not plugged in properly, and a clock that ran slightly off. A second experiment then timed the neutrinos and found nothing unusual.
+The team published the result and asked other physicists to check it. A few months later they found the cause themselves: a cable that was not plugged in properly, and a clock that ran slightly off. A second experiment then timed the neutrinos and found nothing unusual.
 
 </div>
 
 <div data-level="2">
 
-The measurement needed two things known very precisely: the length of the path through the Earth, and the time of flight, which depended on clocks at both ends synchronised through GPS. The early arrival was tens of nanoseconds over a journey of hundreds of kilometres, a fractional excess in speed of a few parts in a hundred thousand.
+The measurement needed two things known very precisely: the length of the path through the Earth, and the time of flight, which depended on clocks at both ends synchronised through GPS. The early arrival was tens of nanoseconds, a fractional excess in speed of a few parts in a hundred thousand.
 
 The statistical significance was high. That is the instructive part. Significance measures how unlikely a result is to be a chance fluctuation. It says nothing about a fault that shifts every measurement the same way. A loose fibre connector in the timing chain did exactly that.
 

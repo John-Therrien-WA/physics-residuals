@@ -66,10 +66,10 @@ The case against is that the third statement can be kept. Collapse theories that
 
 <div data-level="3">
 
-For: Stapp ties each conscious event to a state reduction in the brain, with attention acting through quantum Zeno-type effects. Chalmers and McQueen combine integrated information theory with continuous collapse dynamics. They find simple versions falsified by the quantum Zeno effect, with more complex ones surviving, and present a research programme, not a result. Penrose and Hameroff's Orch OR links conscious moments to gravity-related collapse in microtubules.
+For: Stapp ties each conscious event to a state reduction in the brain, with attention acting through quantum Zeno-type effects. Chalmers and McQueen combine integrated information theory with continuous collapse dynamics. They find simple versions falsified by the quantum Zeno effect, and present a research programme, not a result. Penrose and Hameroff's Orch OR links conscious moments to gravity-related collapse in microtubules.
 
 Against: Tegmark put superposition lifetimes in microtubule proteins far below neural timescales. Hagan, Hameroff and Tuszynski replied with much longer estimates. An underground experiment at Gran Sasso found none of the radiation that the simplest Diosi-Penrose collapse model predicts, and a follow-up called Orch OR built on that model highly implausible. Its authors added that an energy-conserving model could leave room, and Penrose's original proposal predicted no such radiation. In a 2011 poll of a foundations conference, few chose a physical role for the observer.
 
-Every test so far has constrained a proposal or been inconclusive. None has supported one. Extended Wigner's-friend theorems, meanwhile, keep the status of the observer a live question without invoking minds.
+Every test so far has constrained a proposal or been inconclusive. None has supported one. Extended Wigner's-friend theorems keep the status of the observer a live question without invoking minds.
 
 </div>

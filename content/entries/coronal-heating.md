@@ -2,7 +2,7 @@
 title: The coronal heating problem
 short_title: Coronal heating
 family: unexplained
-kind: no-theory
+kind: competing-theories
 region: astrophysics
 standing: open
 last_reviewed: 2026-11-21

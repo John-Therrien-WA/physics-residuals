@@ -1,7 +1,7 @@
 ---
 title: Strange metals
 family: unexplained
-kind: no-theory
+kind: competing-theories
 region: condensed-matter
 standing: open
 last_reviewed: 2026-11-21

@@ -2,7 +2,7 @@
 title: High-temperature superconductivity in cuprates
 short_title: Cuprate superconductors
 family: unexplained
-kind: no-theory
+kind: competing-theories
 region: condensed-matter
 standing: open
 first_noted: 1986
@@ -31,7 +31,7 @@ references:
 
 <div data-level="1">
 
-A superconductor carries electric current with no resistance at all, so no energy is lost as heat. Most materials do this only within a few degrees of absolute zero, the coldest temperature possible.
+A superconductor carries electric current with no resistance at all, so no energy is lost as heat. Ordinary superconductors do this only close to absolute zero, the coldest temperature possible.
 
 In 1986 a family of copper oxide ceramics, the cuprates, was found to superconduct at much higher temperatures. They are still very cold by everyday standards, but far too warm for the older theory.
 

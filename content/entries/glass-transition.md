@@ -2,7 +2,7 @@
 title: The glass transition
 short_title: Glass transition
 family: unexplained
-kind: no-theory
+kind: competing-theories
 region: condensed-matter
 standing: open
 last_reviewed: 2026-11-21
