@@ -11,8 +11,9 @@ visible in one place, with figures doing most of the explaining.
 A working draft. Four entries have been checked against their primary sources:
 the Hubble tension, the muon's magnetic moment, the neutron lifetime and the
 measurement problem. In the others no value or citation has been checked yet,
-and each is marked as unverified: read them as leads. The website is not
-published yet.
+and each is marked as unverified: read them as leads.
+
+The site: https://wildanimalmusic.com/residuals/
 
 ## What is here
 
@@ -47,7 +48,16 @@ npm run dev      # local preview
 npm run build    # static site in dist/; fails on an invalid entry or a dangling link
 ```
 
-Requires Node 22.23.4 or later.
+Requires Node 22.23.4 or later. Every address starts with `/residuals/`, in the
+preview too.
+
+The site is served from the folder `residuals/` of the repository
+`John-Therrien-WA/website`. To publish, build into that folder of a checkout
+beside this one, then commit and push there:
+
+```
+npm run build -- --outDir ../<website checkout>/residuals
+```
 
 ## Corrections
 

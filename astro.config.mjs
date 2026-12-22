@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
 
-// Set ATLAS_SITE and ATLAS_BASE when building for a host that serves the site
-// from a subfolder; local builds serve from the root.
+// The site is one folder of a larger one, which Jekyll serves. Jekyll drops
+// files and folders that start with an underscore, so the assets have plain names.
 export default defineConfig({
-  site: process.env.ATLAS_SITE,
-  base: process.env.ATLAS_BASE || '/',
+  site: 'https://wildanimalmusic.com',
+  base: '/residuals',
+  build: { assets: 'assets' },
+  vite: {
+    build: { rollupOptions: { output: { assetFileNames: 'assets/site.[hash][extname]' } } },
+  },
 });

@@ -52,7 +52,7 @@ const families = Object.keys(FAMILIES);
               <p class="chips">
                 <span class="chip">{STANDING_GLYPH[e.data.standing]} {STANDINGS[e.data.standing]}</span>
                 {e.data.trend && <span class="chip">{TREND_GLYPH[e.data.trend]} {TRENDS[e.data.trend]}</span>}
-                {e.data.headline && <span class="chip">{e.data.headline.value}</span>}
+                {e.data.headline && <span class="chip">{e.data.headline.value}{!e.data.headline.verified && <span class="unv"> unverified</span>}</span>}
               </p>
               <p class="foot">
                 <span class="muted">{REGIONS[e.data.region]} · {KINDS[e.data.kind].label}</span>
