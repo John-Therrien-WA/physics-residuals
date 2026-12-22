@@ -8,9 +8,9 @@ explain, theories that contradict each other, and formalisms whose meaning is
 not agreed. The aim is to make the boundaries of physical understanding
 visible in one place, with figures doing most of the explaining.
 
-A working draft. Most values and citations have not yet been checked against
-their primary sources, and each one that has not is marked as unverified. Read
-those as leads. The website is not published yet.
+A working draft. None of the values and citations has been checked against its
+primary source yet, and each is marked as unverified. Read them as leads. The
+website is not published yet.
 
 ## What is here
 
