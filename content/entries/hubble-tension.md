@@ -26,8 +26,8 @@ depends_on:
 figure:
   type: whisker
   data: hubble-constant
-  caption: Early-universe inferences cluster low and the SH0ES ladder value sits high. The CCHP ladder values fall in between, so there are two disagreements in one picture.
-  alt: A whisker plot of the Hubble constant in kilometres per second per megaparsec. Three values inferred from the cosmic microwave background lie between about 66.6 and 67.2 with small error bars, and a shaded band marks the combined value. The SH0ES distance-ladder value lies near 73.2 with an error bar that does not reach the band. Three CCHP distance-ladder values lie between about 67.8 and 70.4 with wider bars. One lensing value near 71.6 has a bar of about 3.5 on each side, wide enough to reach the SH0ES value but not the band.
+  caption: Early-universe inferences cluster low and the SH0ES ladder value sits high. The CCHP ladder values fall in between, so there are two disagreements in one picture. The Local Distance Network value reuses SH0ES and some CCHP data, so it is not a separate confirmation.
+  alt: A whisker plot of the Hubble constant in kilometres per second per megaparsec. Three values inferred from the cosmic microwave background lie between about 66.6 and 67.2 with small error bars, and a shaded band marks the combined value. The SH0ES distance-ladder value lies near 73.2 with an error bar that does not reach the band. The Local Distance Network value, near 73.5 with a similar error bar, does not reach it either. Three CCHP distance-ladder values lie between about 67.8 and 70.4 with wider bars. One lensing value near 71.6 has a bar of about 3.5 on each side, wide enough to reach the SH0ES value but not the band.
 relations:
   - type: shares_input_with
     target: cosmological-constant-problem
@@ -58,6 +58,11 @@ references:
     supports: "The SH0ES side attributes the lower CCHP values to which supernovae were selected."
     verified: true
     checked: { on: 2026-12-22, where: "v2, title and p. 1" }
+  - label: "H0DN Collaboration, The Local Distance Network, arXiv:2510.23823v1, 2025"
+    url: https://arxiv.org/abs/2510.23823v1
+    supports: "The Local Distance Network value, the data it combines, and its 7.1 sigma difference from an earlier combined microwave background value."
+    verified: true
+    checked: { on: 2026-12-22, where: "v1, p. 2, p. 13, p. 15 and p. 16" }
   - label: "TDCOSMO collaboration, arXiv:2506.03023v4, 2025"
     url: https://arxiv.org/abs/2506.03023v4
     supports: "The lensing value and its uncertainty."
@@ -97,7 +102,7 @@ In the figure the two groups sit apart, and the most precise results on each sid
 
 The early-universe value is not a direct measurement. The cosmic microwave background (CMB) fixes the sound horizon, the distance sound waves travelled in the early plasma, and the standard model (LCDM) extrapolates forward from there. Three CMB experiments now agree with one another, and the smaller the error bars become, the harder the gap is to put down to chance.
 
-On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. The SH0ES team disputes that and traces the difference to the choice of supernovae. The two teams' distances to galaxies agree on average to about one percent, yet their final values differ.
+On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. The SH0ES team disputes that and traces the difference to the choice of supernovae. The two teams' distances to galaxies agree on average to about one percent, yet their final values differ. A community project, the Local Distance Network, combines many distance methods, data from both teams among them, and lands on the high side.
 
 </div>
 
@@ -107,6 +112,6 @@ One proposed fix adds early dark energy, which shrinks the sound horizon. CMB da
 
 Pantos and Perivolaropoulos argue the split is better described as the distance ladder against all other methods than as early against late. Their comparison leaves out CMB values that rely on the sound horizon. Time-delay lensing (TDCOSMO) lands nearer SH0ES but lacks the precision to decide. A ladder built on Cepheids without supernova distances falls between the camps, and shifts by up to one standard deviation with the assumed selection of host galaxies.
 
-A caution about the figure: CCHP quotes statistical and systematic uncertainties separately, and the bars are their quadrature sums, an atlas simplification. The CosmoVerse white paper is a broad community review.
+A caution about the figure: CCHP quotes statistical and systematic uncertainties separately, and the bars are their quadrature sums, an atlas simplification. The Local Distance Network authors quote 7.1 sigma, but against an earlier combined CMB value than the band drawn here. The CosmoVerse white paper is a broad community review.
 
 </div>

@@ -82,6 +82,16 @@ points:
     url: https://arxiv.org/abs/2404.08038v2
     verified: true
     checked: { on: 2026-12-22, where: "v2, p. 1 and p. 12" }
+  - label: Local Distance Network (many methods combined)
+    value: 73.50
+    err: 0.81
+    method: ladder
+    year: 2025
+    note: Not independent of the ladder values above. It reuses SH0ES Cepheid distances and some CCHP red giant distances, and adds galaxy brightness fluctuations and megamasers.
+    source: H0DN Collaboration, arXiv:2510.23823v1
+    url: https://arxiv.org/abs/2510.23823v1
+    verified: true
+    checked: { on: 2026-12-22, where: "v1, p. 2, p. 13 and p. 15" }
   - label: TDCOSMO, lensed quasars
     value: 71.6
     err_plus: 3.9
