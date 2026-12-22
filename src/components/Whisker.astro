@@ -32,6 +32,8 @@ function ticks(n = 5) {
   return out;
 }
 const tk = ticks();
+// A phone's axis holds about 38 characters: long labels show only every nth tick there.
+const every = Math.ceil((tk.length * (Math.max(...tk.map((t) => `${t}`.length)) + 2)) / 38);
 const methodKeys = Object.keys(m.methods);
 const slot = (k) => Math.min(methodKeys.indexOf(k), 2) + 1;
 const fmt = (p) => {
@@ -73,7 +75,7 @@ const anyUnverified = pts.some((p) => !p.verified);
     <div class="row axis" aria-hidden="true">
       <div class="lab" />
       <div class="track">
-        {tk.map((t) => <span class="tick" style={`left:${x(t)}%`}>{t}</span>)}
+        {tk.map((t, i) => <span class={`tick ${i % every ? 'wide-only' : ''}`} style={`left:${x(t)}%`}>{t}</span>)}
       </div>
     </div>
   </div>
@@ -124,7 +126,7 @@ const anyUnverified = pts.some((p) => !p.verified);
     .lab { padding-bottom: 0; }
     .val { display: inline; margin-left: 0.4rem; }
     .track { min-height: 1.6rem; }
-    .axis .lab { display: none; }
+    .axis .lab, .wide-only { display: none; }
   }
   details { margin-top: 0.75rem; font-size: 0.85rem; }
   summary { cursor: pointer; color: var(--text-2); }
