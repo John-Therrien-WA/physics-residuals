@@ -11,11 +11,6 @@ propositions:
   - "Observed: a liquid cooled below its freezing point without crystallising slows down by many powers of ten over a narrow range of temperature, with almost no visible change in how its molecules are arranged."
   - "Expected source: statistical mechanics should say whether a distinct glass phase lies underneath, as it does for freezing and boiling."
   - "Not delivered: there is no agreement on whether the slowdown reflects an underlying thermodynamic transition or is purely a matter of motion getting stuck, and no theory covers the whole temperature range."
-relations:
-  - type: parallels
-    target: cuprate-superconductivity
-    note: Both have been measured for decades and have several theories that each capture part of the data, with none accepted.
-    provenance: editorial
 references:
   - label: Bouchaud, discussion paper on the glass transition for the Solvay conference, arXiv 2402.01883
     url: https://arxiv.org/abs/2402.01883

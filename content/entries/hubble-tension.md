@@ -36,10 +36,6 @@ relations:
     target: dark-matter-null-searches
     note: The model that turns early-universe data into an expansion rate assumes cold dark matter, which has not been detected directly.
     provenance: editorial
-  - type: parallels
-    target: neutron-lifetime
-    note: In both, two classes of method agree internally and disagree with each other at high significance.
-    provenance: editorial
 references:
   - label: SPT-3G D1 cosmology results, 2025 (source of the CMB values and the quoted SH0ES value)
     url: https://arxiv.org/pdf/2506.20707

@@ -12,11 +12,6 @@ propositions:
   - "Observed: copper oxides superconduct at temperatures far above those of ordinary superconductors, with a distinctive pairing pattern, and above that temperature they lose low-energy electronic states in a regime called the pseudogap."
   - "Expected source: a microscopic theory of how the electrons pair, of the kind that explains ordinary superconductors, should give the mechanism and the transition temperature."
   - "Not delivered: the standard phonon theory fails on both the temperature and the pairing pattern, no rival is accepted, and there is no agreement on what the pseudogap is."
-relations:
-  - type: parallels
-    target: colour-confinement
-    note: In both, a compact model is written down and believed relevant, and its behaviour cannot be worked out reliably.
-    provenance: editorial
 references:
   - label: Keimer, Kivelson, Norman, Uchida and Zaanen, From quantum matter to high-temperature superconductivity in copper oxides, Nature 518, 179, 2015
     url: https://doi.org/10.1038/nature14165

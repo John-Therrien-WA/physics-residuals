@@ -22,15 +22,6 @@ figure:
   data: proton-radius
   caption: The old accepted value sits high. The muonic measurement of 2010 and the newest measurement with ordinary hydrogen agree on a smaller proton.
   alt: A whisker plot of the proton charge radius in femtometres, ordered by year. The older electronic value is 0.876, with no year or error bar. The muonic hydrogen value from 2010 is about 0.84, with no error bar. The 2026 hydrogen spectroscopy value is 0.8406 with an error bar of 0.0015, matching the muonic value.
-relations:
-  - type: parallels
-    target: neutron-lifetime
-    note: The same kind of tension, two methods and one quantity. This one ended and shows one way the other could.
-    provenance: editorial
-  - type: parallels
-    target: newtons-constant
-    note: Both are disagreements among precision measurements. Here better experiments settled it, while for G a repeat did not.
-    provenance: editorial
 references:
   - label: Max Planck Institute of Quantum Optics, Precision to the thirteenth decimal place, 2026
     url: https://www.mpq.mpg.de/7224282/02-precision-to-the-thirteenth-decimal-place

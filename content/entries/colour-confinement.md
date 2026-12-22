@@ -13,11 +13,6 @@ propositions:
   - "Observed: no free quark or gluon has ever been detected, every particle built from them is neutral in colour charge, and lattice computations show a force between quarks that does not weaken with distance."
   - "Expected source: quantum chromodynamics, the accepted theory of the strong interaction, should yield confinement directly from its equations."
   - "Not delivered: there is no analytic derivation of confinement from the theory, and not even an agreed precise definition of it once quark pairs can form and break the connecting string."
-relations:
-  - type: parallels
-    target: turbulence
-    note: In both, the equations are known and trusted, the behaviour is seen and simulated, and it is not derived. Each has a Millennium Prize Problem at its core.
-    provenance: editorial
 references:
   - label: Greensite, An Introduction to the Confinement Problem, Lecture Notes in Physics 821, Springer, 2011, second edition 2020
     verified: false
@@ -55,6 +50,6 @@ The mathematical core is a Millennium Prize Problem: prove that quantum Yang-Mil
 
 Numerical access is also partial. Lattice methods cannot be run at high baryon density because of the sign problem, so dense matter such as neutron-star interiors lies outside their reach.
 
-This entry was not researched against current literature. The claims come from background knowledge in the atlas's notes, and the status after 2024 is unconfirmed.
+This entry was not researched against current literature. The claims come from background knowledge, and the status after 2024 is unconfirmed.
 
 </div>

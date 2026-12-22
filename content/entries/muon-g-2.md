@@ -28,10 +28,6 @@ figure:
   alt: A whisker plot of the muon anomalous magnetic moment in units of ten to the minus eleven. The Fermilab final result and the experimental world average lie near 116592071 with error bars of about 15. The 2025 Theory Initiative prediction lies at 116592033 with an error bar of 62, which reaches the measured values.
 relations:
   - type: parallels
-    target: w-boson-mass
-    note: The two headline particle anomalies of the early 2020s both closed without new physics, one by a changed prediction and one by an isolated outlier.
-    provenance: editorial
-  - type: parallels
     target: proton-radius
     note: Both were read as hints that muons behave differently from electrons, and both ended with a revision on the conventional side.
     provenance: editorial

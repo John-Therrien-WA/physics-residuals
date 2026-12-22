@@ -11,11 +11,6 @@ propositions:
   - "Observed: the Sun's outer atmosphere, the corona, is at millions of degrees above a visible surface of a few thousand degrees, and the solar wind is driven outward at high speed."
   - "Expected source: the physics of magnetised gas should say how energy is carried up from the surface and turned into heat."
   - "Not delivered: there are two candidate mechanisms, heating by waves and heating by many small magnetic reconnection events, and no agreed account of how much each contributes or how the energy is finally dissipated."
-relations:
-  - type: parallels
-    target: glass-transition
-    note: In both, the leading view is that two rival pictures must be combined, and nobody has shown how.
-    provenance: editorial
 references:
   - label: Physics Today, Unveiling the mystery of solar coronal heating
     url: https://physicstoday.aip.org/features/unveiling-the-mystery-of-solar-coronal-heating

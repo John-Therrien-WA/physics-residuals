@@ -19,11 +19,6 @@ headline:
 depends_on:
   - The timing link between the clocks at CERN and at Gran Sasso was working as designed.
 resolution: In February 2012 the collaboration found a loose fibre-optic connector in its timing chain and an offset in a clock oscillator. An independent measurement by ICARUS found a speed consistent with light, and the corrected OPERA result agreed.
-relations:
-  - type: parallels
-    target: proton-radius
-    note: Two anomalies that ended. Here the surprising result was the faulty one, while for the proton radius the surprising result was right.
-    provenance: editorial
 references:
   - label: OPERA Collaboration, measurement of the neutrino velocity with the OPERA detector in the CNGS beam, arXiv 1109.4897, 2011
     url: https://arxiv.org/abs/1109.4897
@@ -59,6 +54,6 @@ The episode ended through two channels at once: an internal hardware audit, and 
 
 Other resolved anomalies ended differently. The BICEP2 signal of 2014 was a correct measurement with a wrong interpretation, undone by a foreground of Galactic dust. The 750 GeV diphoton excess of 2015 faded as a statistical fluctuation once more data arrived. OPERA is the instrumental-fault case.
 
-The dates and figures in this entry come from standard accounts recalled in the atlas's notes. They have not been checked against the papers, which is why every source is marked unverified.
+The dates and figures in this entry come from standard accounts, written from background knowledge. They have not been checked against the papers, which is why every source is marked unverified.
 
 </div>

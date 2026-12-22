@@ -20,7 +20,9 @@ permanent identity and its URL. The schema that validates the front matter is
    shows it as unverified. Never set `true` on trust.
 4. **Say whose connection it is.** Each relation carries `provenance`:
    `literature` when a cited source draws the link, `editorial` when the atlas
-   draws it. Editorial links are drawn dashed.
+   draws it. Editorial links are drawn dashed. A `parallels` link names, in its
+   `note`, the mechanism or method the two entries share. Being the same kind of
+   conflict, or having ended in a similar way, is not enough.
 5. **Depth is cumulative.** The body has three blocks. Level 1 must stand
    alone for a curious reader with no physics. Level 2 adds what a physics
    student needs. Level 3 adds what a researcher wants: the live disputes, the

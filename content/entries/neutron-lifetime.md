@@ -21,11 +21,6 @@ figure:
   data: neutron-lifetime
   caption: The beam average sits about ten seconds above the bottle results. A beam experiment of a different design, at J-PARC, lands with the bottles.
   alt: A whisker plot of the neutron lifetime in seconds, ordered by year. The J-PARC pulsed-beam result from 2024 is near 877 with a wide error bar of 4.5. The UCNtau bottle result from 2025 is near 877.8 with no bar drawn. The bottle average is 877.8 with a bar of 0.3. The beam average is 888.1 with a bar of 2.0, well separated from the bottle values.
-relations:
-  - type: parallels
-    target: newtons-constant
-    note: The two cleanest cases of one quantity, different apparatus and incompatible answers, with no widely accepted new-physics account.
-    provenance: editorial
 references:
   - label: CERN Courier, The beam-bottle debate at PSI, January 2026
     url: https://cerncourier.com/a/the-beam-bottle-debate-at-psi/

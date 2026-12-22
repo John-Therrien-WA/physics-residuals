@@ -17,10 +17,6 @@ relations:
     target: cosmological-constant-problem
     note: In both, a divergent or enormous self-energy is absorbed into a measured parameter, the particle's mass here and the cosmological constant there.
     provenance: editorial
-  - type: parallels
-    target: measurement-problem
-    note: Each is stated as a short list of propositions that cannot all hold, and whether it is a true inconsistency depends on what is taken to be the theory.
-    provenance: editorial
 references:
   - label: Dirac 1938, doi:10.1098/rspa.1938.0124
     url: https://doi.org/10.1098/rspa.1938.0124
