@@ -87,9 +87,9 @@ references:
     checked: { on: 2026-12-22, where: "v4, p. 1, p. 2 and p. 6" }
   - label: "Cavalcanti and Wiseman, arXiv:2106.04065v2, 2021"
     url: https://arxiv.org/abs/2106.04065v2
-    supports: "They suggest giving up the absoluteness of observed events."
+    supports: "They suggest that keeping Leibniz's principle requires rejecting the absoluteness of observed events."
     verified: true
-    checked: { on: 2026-12-22, where: "v2, p. 1 and p. 2" }
+    checked: { on: 2026-12-22, where: "v2, p. 1, p. 2 and p. 5" }
   - label: "Okon, arXiv:2204.12015v2, 2025"
     url: https://arxiv.org/abs/2204.12015v2
     supports: "Local Friendliness fails to set interesting constraints on physical reality."
@@ -128,6 +128,6 @@ The classification is itself contested. Hossenfelder counts this as an actual in
 
 If the quantum state represents knowledge and not a physical condition, nothing physical has to collapse. The Pusey-Barrett-Rudolph theorem rules this out for systems that have real physical states, when independently prepared systems have independent ones. Views that reject the first premise, such as Copenhagen-type ones, lie outside its scope.
 
-Extended Wigner's-friend arguments treat an observer as a quantum system. Frauchiger and Renner derive contradictory statements from universal quantum theory, consistency between agents, and single outcomes. Bong and colleagues prove a "Local Friendliness" theorem and test it in a proof-of-principle experiment, with a photon's path as the observer. Okon argues that it sets no interesting constraints. Schmid, Yīng and Leifer find it the most compelling argument, forcing a choice between a weak locality and absolute outcomes. Cavalcanti and Wiseman would give up absolute outcomes.
+Extended Wigner's-friend arguments treat an observer as a quantum system. Frauchiger and Renner derive contradictory statements from universal quantum theory, consistency between agents, and single outcomes. Bong and colleagues prove a "Local Friendliness" theorem and test it in a proof-of-principle experiment, with a photon's path as the observer. Okon argues that it sets no interesting constraints. Schmid, Yīng and Leifer find it the most compelling argument, forcing a choice between a weak locality and absolute outcomes. Cavalcanti and Wiseman suggest that keeping Leibniz's principle (what no experiment can tell apart should be modelled as the same) requires giving up absolute outcomes.
 
 </div>

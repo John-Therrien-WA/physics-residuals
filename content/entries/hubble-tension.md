@@ -50,12 +50,12 @@ references:
     checked: { on: 2026-12-22, where: "v2, p. 1 and p. 12" }
   - label: "Freedman et al. (CCHP), arXiv:2408.06153v3, 2025"
     url: https://arxiv.org/abs/2408.06153v3
-    supports: "The three CCHP values, their reading as consistent with the standard model, and the agreement of distances with SH0ES to about one percent on average."
+    supports: "The three CCHP values, their reading as consistent with the standard model, the agreement of distances with SH0ES to about one percent on average, and the reply that the larger sample supersedes the SH0ES criticism."
     verified: true
-    checked: { on: 2026-12-22, where: "v3, p. 1 and p. 57" }
+    checked: { on: 2026-12-22, where: "v3, p. 1, p. 39 and p. 57" }
   - label: "Riess et al., arXiv:2408.11770v2, 2024"
     url: https://arxiv.org/abs/2408.11770v2
-    supports: "The SH0ES side attributes the lower CCHP values to which supernovae were selected."
+    supports: "The SH0ES side attributes the lower value of the CCHP JWST program, as it stood in 2024, to which supernovae were selected."
     verified: true
     checked: { on: 2026-12-22, where: "v2, title and p. 1" }
   - label: "H0DN Collaboration, The Local Distance Network, arXiv:2510.23823v1, 2025"
@@ -80,7 +80,7 @@ references:
     checked: { on: 2026-12-22, where: "v2, p. 1" }
   - label: "Cepheid-only distance ladder, arXiv:2509.09665v3, 2026"
     url: https://arxiv.org/abs/2509.09665v3
-    supports: "A ladder without supernova distances gives a value between the camps and depends on the assumed selection of host galaxies."
+    supports: "A ladder without supernova distances gives a value between the camps, and other assumptions about the selection of host galaxies can raise it."
     verified: true
     checked: { on: 2026-12-22, where: "v3, p. 1" }
   - label: "CosmoVerse white paper, arXiv:2504.01669v3, 2025"
@@ -102,7 +102,7 @@ In the figure the two groups sit apart, and the most precise results on each sid
 
 The early-universe value is not a direct measurement. The cosmic microwave background (CMB) fixes the sound horizon, the distance sound waves travelled in the early plasma, and the standard model (LCDM) extrapolates forward from there. Three CMB experiments now agree with one another, and the smaller the error bars become, the harder the gap is to put down to chance.
 
-On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. The SH0ES team disputes that and traces the difference to the choice of supernovae. The two teams' distances to galaxies agree on average to about one percent, yet their final values differ. A community project, the Local Distance Network, combines many distance methods, data from both teams among them, and lands on the high side.
+On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. The SH0ES team traced the lower values of CCHP's earlier, smaller sample to the choice of supernovae. CCHP replies that its larger sample supersedes that criticism. The two teams' distances to galaxies agree on average to about one percent, yet their final values differ. A community project, the Local Distance Network, combines many distance methods, data from both teams among them, and lands on the high side.
 
 </div>
 
@@ -110,7 +110,7 @@ On the nearby side there is a second disagreement. The SH0ES team calibrates exp
 
 One proposed fix adds early dark energy, which shrinks the sound horizon. CMB data alone then leave a residual tension of 2.3 sigma (SPT-3G only) to 3.6 sigma (all three experiments). Adding DESI galaxy distances lowers this to 1.5 to 2.6 sigma, without strong evidence that the component exists.
 
-Pantos and Perivolaropoulos argue the split is better described as the distance ladder against all other methods than as early against late. Their comparison leaves out CMB values that rely on the sound horizon. Time-delay lensing (TDCOSMO) lands nearer SH0ES but lacks the precision to decide. A ladder built on Cepheids without supernova distances falls between the camps, and shifts by up to one standard deviation with the assumed selection of host galaxies.
+Pantos and Perivolaropoulos argue the split is better described as the distance ladder against all other methods than as early against late. Their comparison leaves out CMB values that rely on the sound horizon. Time-delay lensing (TDCOSMO) lands nearer SH0ES but lacks the precision to decide. A ladder built on Cepheids without supernova distances falls between the camps, nearer SH0ES, and other assumptions about how its host galaxies were selected can raise it by up to one standard deviation.
 
 A caution about the figure: CCHP quotes statistical and systematic uncertainties separately, and the bars are their quadrature sums, an atlas simplification. The Local Distance Network authors quote 7.1 sigma, but against an earlier combined CMB value than the band drawn here. The CosmoVerse white paper is a broad community review.
 

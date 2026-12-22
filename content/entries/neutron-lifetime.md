@@ -87,7 +87,7 @@ The newest clue comes from J-PARC in Japan. It is a beam experiment of a differe
 
 The two sides are unevenly supported. The proton-counting side rests mainly on one experiment, at NIST. The bottle side has many, but they scatter more than their stated errors allow, so the Particle Data Group enlarges the uncertainty of its bottle average by a factor of 1.8. It leaves the beam result out of that average. The J-PARC data sets also scatter, for a reason the authors have not determined.
 
-Specific flaws have been proposed, and none is established. Serebrov and colleagues argue that molecules inside the proton trap make protons go uncounted. The NIST group replies that nothing raised leads it to change its value, and a later study finds charge exchange with hydrogen unlikely to have mattered.
+Specific flaws have been proposed, and none is established. Serebrov and colleagues argue that molecules inside the proton trap make protons go uncounted. The NIST group replies that nothing raised leads it to change its value, and a later study, by largely the same group, finds charge exchange with molecular hydrogen (one possible gas) unlikely to have mattered.
 
 The lifetime is an input elsewhere. With the neutron's axial coupling it determines the quark-mixing element Vud, which enters the first-row CKM unitarity test (the Cabibbo angle anomaly), itself a tension of two to three sigma. Neutron decay is not yet precise enough to compete there. The lifetime also feeds predictions of the light elements made in the first minutes of the universe.
 

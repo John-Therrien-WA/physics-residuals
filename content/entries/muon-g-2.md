@@ -27,11 +27,6 @@ figure:
   data: muon-g-2
   caption: The 2020 prediction, built on collision data, sits well below the measurement. The newer predictions, built mainly on lattice calculations, overlap with it.
   alt: A whisker plot of the muon anomalous magnetic moment in units of ten to the minus eleven. The Fermilab final result and the experimental world average lie near 116592071 with error bars of about 15. The 2020 prediction from collision data lies at 116591810 with a bar of 43, far below them. The 2025 lattice-based prediction lies at 116592033 with a bar of 62, and the 2026 mostly lattice prediction at 116592052 with a bar of 36. Both of these reach the measured values.
-relations:
-  - type: parallels
-    target: proton-radius
-    note: Both were read as hints that muons behave differently from electrons, and both ended with a revision on the conventional side.
-    provenance: editorial
 references:
   - label: "Muon g-2 Collaboration, final Fermilab result, arXiv:2506.03069v1, 2025"
     url: https://arxiv.org/abs/2506.03069v1
