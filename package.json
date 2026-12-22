@@ -2,6 +2,7 @@
   "name": "residuals",
   "type": "module",
   "version": "0.0.1",
+  "license": "(MIT AND CC-BY-4.0)",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -10,5 +11,8 @@
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

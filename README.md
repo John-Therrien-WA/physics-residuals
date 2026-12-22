@@ -2,14 +2,15 @@
 
 A residual is what is left over when the model has been subtracted from the
 data. Mercury's orbit left one, and it took a new theory of gravity to
-remove it. This is an atlas of the places where physics does not fit together: measurements that
-disagree, predictions that miss, phenomena nobody can explain, theories that
-contradict each other, and formalisms whose meaning is not agreed. The aim is
-to make the boundaries of physical understanding visible in one place, with
-figures doing most of the explaining.
+remove it. This is an atlas of the places where physics does not fit together:
+measurements that disagree, predictions that miss, phenomena nobody can
+explain, theories that contradict each other, and formalisms whose meaning is
+not agreed. The aim is to make the boundaries of physical understanding
+visible in one place, with figures doing most of the explaining.
 
-A working draft. This folder is self-contained and is meant to
-become its own public repository.
+A working draft. Most values and citations have not yet been checked against
+their primary sources, and each one that has not is marked as unverified. Read
+those as leads. The website is not published yet.
 
 ## What is here
 
@@ -29,7 +30,8 @@ become its own public repository.
 - **Mark what is unchecked.** Values and citations not yet confirmed against a
   primary source are published, visibly marked as unverified.
 - **Say whose link it is.** A connection between two entries is either drawn
-  by a cited source or by the atlas, and the page shows which.
+  by a cited source or by the atlas, and the page shows which. The atlas calls
+  two entries parallel only when it can name the mechanism or method they share.
 - **Figures first.** A small set of shared figure types, each readable at
   rest, on a phone, and without colour.
 - **Depth is the reader's choice.** Three cumulative layers per entry, set
@@ -38,14 +40,19 @@ become its own public repository.
 ## Running it
 
 ```
-npm install
+npm ci
 npm run dev      # local preview
 npm run build    # static site in dist/; fails on an invalid entry or a dangling link
 ```
 
-Requires Node 22 or later.
+Requires Node 22.23.4 or later.
+
+## Corrections
+
+The atlas is curated by one person. Corrections are welcome as GitHub issues:
+name the entry, the value or claim, and the source that settles it.
 
 ## Licence
 
-Text, data and original figures: CC BY 4.0. Code: MIT. (Licence files to be
-added when the repository is created.)
+Everything in `content/`, the text of the site's pages, and the original
+figures: CC BY 4.0 (`LICENSE-CONTENT`). Code: MIT (`LICENSE-CODE`).
