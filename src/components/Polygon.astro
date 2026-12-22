@@ -20,7 +20,7 @@ const pts = vertices.map((v, i) => {
 });
 const edges = [];
 for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) edges.push({ a, b });
-const uid = 'pg' + Math.random().toString(36).slice(2, 8);
+const uid = 'polygon'; // a page holds one figure
 const css = pts
   .map(
     ({ i }) => `
