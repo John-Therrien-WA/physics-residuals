@@ -106,7 +106,9 @@ const unchecked = items.filter((i) => !i.verified).length;
     )}
     <ul class="refs">
       {d.references.map((r) => (
-        <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}{!r.verified && <span class="unv"> unverified</span>}</li>
+        <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}{!r.verified && <span class="unv"> unverified</span>}
+          {r.supports && <span class="supports">{r.supports}{r.checked && ` Checked ${r.checked.on.toISOString().slice(0, 10)}: ${r.checked.where}.`}</span>}
+        </li>
       ))}
     </ul>
     <p class="muted small">Last reviewed {d.last_reviewed.toISOString().slice(0, 10)}.</p>
@@ -122,6 +124,7 @@ const unchecked = items.filter((i) => !i.verified).length;
   .resolution { max-width: 46rem; background: var(--surface-2); padding: 0.75rem 1rem; border-radius: 8px; }
   section[data-level] ul, .links, .refs { max-width: 46rem; padding-left: 1.25rem; }
   .links li, .refs li { margin: 0.35rem 0; }
+  .supports { display: block; color: var(--text-2); font-size: 0.85rem; }
   .links .chip { white-space: normal; }
   .notice { max-width: 46rem; border: 1px dashed var(--text-3); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
   .small { font-size: 0.8rem; }

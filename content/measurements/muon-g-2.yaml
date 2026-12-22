@@ -11,25 +11,49 @@ points:
     err: 14.8
     method: experiment
     year: 2025
-    note: Published as 116 592 0705(148) x 10^-12.
-    source: Muon g-2 Collaboration, arXiv:2506.03069
-    url: https://arxiv.org/abs/2506.03069
-    verified: false
+    quoted: 116 592 0705(148) x 10^-12
+    source: Muon g-2 Collaboration, arXiv:2506.03069v1
+    url: https://arxiv.org/abs/2506.03069v1
+    verified: true
+    checked: { on: 2026-12-22, where: "v1, p. 2 and p. 6" }
   - label: Experimental world average, 2025
     value: 116592071.5
     err: 14.5
     method: experiment
     year: 2025
-    note: Published as 116 592 0715(145) x 10^-12.
-    source: Muon g-2 Collaboration, arXiv:2506.03069
-    url: https://arxiv.org/abs/2506.03069
-    verified: false
-  - label: Theory Initiative White Paper 2025 (lattice-based)
+    quoted: 116 592 0715(145) x 10^-12
+    source: Muon g-2 Collaboration, arXiv:2506.03069v1
+    url: https://arxiv.org/abs/2506.03069v1
+    verified: true
+    checked: { on: 2026-12-22, where: "v1, p. 2 and p. 6" }
+  - label: White Paper 2020 (collision data)
+    value: 116591810
+    err: 43
+    method: theory
+    year: 2020
+    note: Uses electron-positron data for the leading hadronic vacuum polarization.
+    source: Muon g-2 Theory Initiative, arXiv:2006.04822v2
+    url: https://arxiv.org/abs/2006.04822v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 3 and p. 7" }
+  - label: White Paper 2025 (lattice)
     value: 116592033
     err: 62
     method: theory
     year: 2025
     note: Uses lattice QCD for the leading hadronic vacuum polarization.
-    source: Muon g-2 Theory Initiative, arXiv:2505.21476
-    url: https://arxiv.org/abs/2505.21476
-    verified: false
+    source: Muon g-2 Theory Initiative, arXiv:2505.21476v3
+    url: https://arxiv.org/abs/2505.21476v3
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 4 and p. 8" }
+  - label: BMW/DMZ 2026 (mostly lattice)
+    value: 116592052
+    err: 36
+    method: theory
+    year: 2026
+    quoted: 11659205.2(3.6) x 10^-10
+    note: Lattice QCD, with a small long-distance part taken from experiments.
+    source: Boccaletti et al., arXiv:2407.10913v2
+    url: https://arxiv.org/abs/2407.10913v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 6" }

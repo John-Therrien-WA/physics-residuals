@@ -9,16 +9,17 @@ kind_alternatives:
 region: cosmology
 standing: open
 trend: growing
-last_reviewed: 2026-11-21
-summary: Two ways of finding how fast the universe expands today give different answers, and the gap has grown as both have become more precise.
+last_reviewed: 2026-12-22
+summary: Two ways of finding how fast the universe expands today give different answers, and the disagreement has become more significant as both have become more precise.
 propositions:
   - Distance-ladder measurements of the nearby universe by the SH0ES team give the present expansion rate correctly within their stated uncertainty.
   - Measurements of the cosmic microwave background give the early-universe conditions correctly within their stated uncertainty.
   - The standard cosmological model correctly connects the early universe to the present one.
 headline:
   value: "6.2 to 6.4 sigma"
-  basis: The SH0ES distance-ladder value against cosmic microwave background values (SPT-3G alone, and Planck, ACT and SPT-3G combined), as quoted in the SPT-3G paper.
-  verified: false
+  basis: The SH0ES distance-ladder value against cosmic microwave background values (SPT-3G alone, and Planck, ACT and SPT-3G combined), as stated by the SPT-3G collaboration.
+  verified: true
+  checked: { on: 2026-12-22, where: "arXiv:2506.20707v2, p. 40" }
 depends_on:
   - The standard cosmological model holds between the release of the microwave background and today.
   - The SH0ES value is taken as the nearby measurement. With the CCHP values the gap largely closes.
@@ -26,7 +27,7 @@ figure:
   type: whisker
   data: hubble-constant
   caption: Early-universe inferences cluster low and the SH0ES ladder value sits high. The CCHP ladder values fall in between, so there are two disagreements in one picture.
-  alt: A whisker plot of the Hubble constant in kilometres per second per megaparsec. Three values inferred from the cosmic microwave background lie between about 66.6 and 67.2 with small error bars, and a shaded band marks the combined value. The SH0ES distance-ladder value lies near 73.2 with an error bar that does not reach the band. Three CCHP distance-ladder values lie between about 67.8 and 70.4 with wider bars. One lensing value near 71.6 has no error bar.
+  alt: A whisker plot of the Hubble constant in kilometres per second per megaparsec. Three values inferred from the cosmic microwave background lie between about 66.6 and 67.2 with small error bars, and a shaded band marks the combined value. The SH0ES distance-ladder value lies near 73.2 with an error bar that does not reach the band. Three CCHP distance-ladder values lie between about 67.8 and 70.4 with wider bars. One lensing value near 71.6 has a bar of about 3.5 on each side, wide enough to reach the SH0ES value but not the band.
 relations:
   - type: shares_input_with
     target: cosmological-constant-problem
@@ -37,27 +38,51 @@ relations:
     note: The model that turns early-universe data into an expansion rate assumes cold dark matter, which has not been detected directly.
     provenance: editorial
 references:
-  - label: SPT-3G D1 cosmology results, 2025 (source of the CMB values and the quoted SH0ES value)
-    url: https://arxiv.org/pdf/2506.20707
-    verified: false
-  - label: Freedman et al. (CCHP), arXiv:2408.06153, 2024
-    url: https://arxiv.org/abs/2408.06153
-    verified: false
-  - label: Physics World, Cosmic conflict continues
-    url: https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/
-    verified: false
-  - label: Pantos and Perivolaropoulos, arXiv:2601.00650, 2026
-    url: https://arxiv.org/abs/2601.00650v1
-    verified: false
-  - label: arXiv:2507.23355, early dark energy constraints with SPT-3G D1
-    url: https://www.arxiv.org/abs/2507.23355
-    verified: false
-  - label: arXiv:2509.09665, Cepheid-only measurement at 2 percent precision
-    url: https://arxiv.org/abs/2509.09665
-    verified: false
-  - label: CosmoVerse white paper, 2025
-    url: https://arxiv.org/pdf/2504.01669
-    verified: false
+  - label: "SPT-3G D1 cosmology results, arXiv:2506.20707v2, 2026"
+    url: https://arxiv.org/abs/2506.20707v2
+    supports: "The three microwave background values, their mutual agreement, and the 6.2 and 6.4 sigma tensions with SH0ES."
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 2, p. 7, p. 39 and p. 40" }
+  - label: "Breuval et al. (SH0ES), arXiv:2404.08038v2, 2024"
+    url: https://arxiv.org/abs/2404.08038v2
+    supports: "The SH0ES value and its uncertainty."
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 1 and p. 12" }
+  - label: "Freedman et al. (CCHP), arXiv:2408.06153v3, 2025"
+    url: https://arxiv.org/abs/2408.06153v3
+    supports: "The three CCHP values, their reading as consistent with the standard model, and the agreement of distances with SH0ES to about one percent on average."
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1 and p. 57" }
+  - label: "Riess et al., arXiv:2408.11770v2, 2024"
+    url: https://arxiv.org/abs/2408.11770v2
+    supports: "The SH0ES side attributes the lower CCHP values to which supernovae were selected."
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, title and p. 1" }
+  - label: "TDCOSMO collaboration, arXiv:2506.03023v4, 2025"
+    url: https://arxiv.org/abs/2506.03023v4
+    supports: "The lensing value and its uncertainty."
+    verified: true
+    checked: { on: 2026-12-22, where: "v4, p. 1 and p. 17" }
+  - label: "Early dark energy constraints with SPT-3G D1, arXiv:2507.23355v2, 2026"
+    url: https://arxiv.org/abs/2507.23355v2
+    supports: "Early dark energy shrinks the sound horizon; the residual tensions with and without DESI data; no strong evidence for the component."
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 2, p. 3 and p. 6" }
+  - label: "Pantos and Perivolaropoulos, arXiv:2601.00650v2, 2026"
+    url: https://arxiv.org/abs/2601.00650v2
+    supports: "The split described as the distance ladder against all other methods."
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 1" }
+  - label: "Cepheid-only distance ladder, arXiv:2509.09665v3, 2026"
+    url: https://arxiv.org/abs/2509.09665v3
+    supports: "A ladder without supernova distances gives a value between the camps and depends on the assumed selection of host galaxies."
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1" }
+  - label: "CosmoVerse white paper, arXiv:2504.01669v3, 2025"
+    url: https://arxiv.org/abs/2504.01669v3
+    supports: "It is a community review of the observational tensions in cosmology."
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1" }
 ---
 
 <div data-level="1">
@@ -70,16 +95,18 @@ In the figure the two groups sit apart, and the most precise results on each sid
 
 <div data-level="2">
 
-The early-universe value is not a direct measurement. The cosmic microwave background (CMB) fixes the sound horizon, the distance sound waves travelled in the early plasma, and the standard model (LCDM) extrapolates forward from there. Three CMB experiments now agree with one another, and their shrinking error bars are what makes the gap grow.
+The early-universe value is not a direct measurement. The cosmic microwave background (CMB) fixes the sound horizon, the distance sound waves travelled in the early plasma, and the standard model (LCDM) extrapolates forward from there. Three CMB experiments now agree with one another, and the smaller the error bars become, the harder the gap is to put down to chance.
 
-On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. That conclusion has met opposition. The two teams' distances to individual galaxies agree to about one percent, yet their final values differ.
+On the nearby side there is a second disagreement. The SH0ES team calibrates exploding stars (type Ia supernovae) with Cepheid variable stars and finds the high value. The CCHP team calibrates them with other kinds of star and finds values in between, which it reads as consistent with the CMB. The SH0ES team disputes that and traces the difference to the choice of supernovae. The two teams' distances to galaxies agree on average to about one percent, yet their final values differ.
 
 </div>
 
 <div data-level="3">
 
-The leading class of fix shrinks the sound horizon with early dark energy. SPT-3G now bounds that component tightly, and with it a residual tension between roughly 2.3 and 3.6 sigma remains, depending on the data combination. Pantos and Perivolaropoulos argue the split is better described as the distance ladder against all other methods than as early against late. Time-delay lensing (TDCOSMO) lands nearer SH0ES but lacks the precision to decide, and a 2026 Cepheid-only analysis sits between the camps.
+One proposed fix adds early dark energy, which shrinks the sound horizon. CMB data alone then leave a residual tension of 2.3 sigma (SPT-3G only) to 3.6 sigma (all three experiments). Adding DESI galaxy distances lowers this to 1.5 to 2.6 sigma, without strong evidence that the component exists.
 
-Two cautions about the figure. CCHP quotes statistical and systematic uncertainties separately; the bars here are their quadrature sums, an atlas simplification. The SH0ES value is the one quoted in the SPT-3G paper. The CosmoVerse white paper is the standard compilation.
+Pantos and Perivolaropoulos argue the split is better described as the distance ladder against all other methods than as early against late. Their comparison leaves out CMB values that rely on the sound horizon. Time-delay lensing (TDCOSMO) lands nearer SH0ES but lacks the precision to decide. A ladder built on Cepheids without supernova distances falls between the camps, and shifts by up to one standard deviation with the assumed selection of host galaxies.
+
+A caution about the figure: CCHP quotes statistical and systematic uncertainties separately, and the bars are their quadrature sums, an atlas simplification. The CosmoVerse white paper is a broad community review.
 
 </div>

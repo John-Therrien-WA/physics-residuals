@@ -15,66 +15,81 @@ points:
     value: 66.66
     err: 0.60
     method: early
-    year: 2025
-    source: SPT-3G D1, arXiv:2506.20707
-    url: https://arxiv.org/pdf/2506.20707
-    verified: false
+    year: 2026
+    source: SPT-3G D1, arXiv:2506.20707v2
+    url: https://arxiv.org/abs/2506.20707v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 2 and p. 7" }
   - label: SPT-3G + ACT
     value: 66.59
     err: 0.46
     method: early
-    year: 2025
-    source: SPT-3G D1, arXiv:2506.20707
-    url: https://arxiv.org/pdf/2506.20707
-    verified: false
+    year: 2026
+    source: SPT-3G D1, arXiv:2506.20707v2
+    url: https://arxiv.org/abs/2506.20707v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 5 and p. 7" }
   - label: Planck + ACT DR6 + SPT-3G
     value: 67.19
     err: 0.38
     method: early
-    year: 2025
+    year: 2026
     note: Same value as the shaded band.
-    source: SPT-3G D1, arXiv:2506.20707
-    url: https://arxiv.org/pdf/2506.20707
-    verified: false
+    source: SPT-3G D1, arXiv:2506.20707v2
+    url: https://arxiv.org/abs/2506.20707v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 2 and p. 7" }
   - label: CCHP, JAGB stars (JWST only)
     value: 67.80
     err: 2.72
+    quoted: 67.80 ± 2.17 (stat) ± 1.64 (sys)
     method: ladder
-    year: 2024
-    note: Quoted as 2.17 (stat) and 1.64 (sys). The bar is their quadrature sum, computed by the atlas.
-    source: Freedman et al., arXiv:2408.06153
-    url: https://arxiv.org/abs/2408.06153
-    verified: false
+    year: 2025
+    note: The bar is the quadrature sum, computed by the atlas. The paper enlarged the statistical part from 1.49.
+    source: Freedman et al., arXiv:2408.06153v3
+    url: https://arxiv.org/abs/2408.06153v3
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1, p. 33 and p. 34" }
   - label: CCHP, TRGB stars (JWST only)
     value: 68.81
     err: 2.22
+    quoted: 68.81 ± 1.79 (stat) ± 1.32 (sys)
     method: ladder
-    year: 2024
-    note: Quoted as 1.79 (stat) and 1.32 (sys). The bar is their quadrature sum, computed by the atlas.
-    source: Freedman et al., arXiv:2408.06153
-    url: https://arxiv.org/abs/2408.06153
-    verified: false
+    year: 2025
+    note: The bar is the quadrature sum, computed by the atlas.
+    source: Freedman et al., arXiv:2408.06153v3
+    url: https://arxiv.org/abs/2408.06153v3
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1" }
   - label: CCHP, TRGB stars (HST + JWST)
     value: 70.39
     err: 1.94
+    quoted: 70.39 ± 1.22 (stat) ± 1.33 (sys) ± 0.70 (supernova scatter)
     method: ladder
-    year: 2024
-    note: Quoted as 1.22 (stat), 1.33 (sys) and 0.70 (supernova scatter). The bar is their quadrature sum, computed by the atlas.
-    source: Freedman et al., arXiv:2408.06153
-    url: https://arxiv.org/abs/2408.06153
-    verified: false
+    year: 2025
+    note: The bar is the quadrature sum, computed by the atlas.
+    source: Freedman et al., arXiv:2408.06153v3
+    url: https://arxiv.org/abs/2408.06153v3
+    verified: true
+    checked: { on: 2026-12-22, where: "v3, p. 1" }
   - label: SH0ES, Cepheids and supernovae
     value: 73.17
     err: 0.86
     method: ladder
-    note: Value as quoted in the SPT-3G paper, not read from a SH0ES paper.
-    source: Quoted in SPT-3G D1, arXiv:2506.20707
-    url: https://arxiv.org/pdf/2506.20707
-    verified: false
+    year: 2024
+    note: The uncertainty includes systematic effects.
+    source: Breuval et al., arXiv:2404.08038v2
+    url: https://arxiv.org/abs/2404.08038v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 1 and p. 12" }
   - label: TDCOSMO, lensed quasars
     value: 71.6
+    err_plus: 3.9
+    err_minus: 3.3
     method: lensing
-    note: Rounded value from a news report. Uncertainty not sourced.
-    source: Physics World, Cosmic conflict continues
-    url: https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/
-    verified: false
+    year: 2025
+    note: Eight lensed quasars, with supernovae used only to fix the matter density.
+    source: TDCOSMO, arXiv:2506.03023v4
+    url: https://arxiv.org/abs/2506.03023v4
+    verified: true
+    checked: { on: 2026-12-22, where: "v4, p. 1 and p. 17" }

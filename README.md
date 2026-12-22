@@ -8,9 +8,11 @@ explain, theories that contradict each other, and formalisms whose meaning is
 not agreed. The aim is to make the boundaries of physical understanding
 visible in one place, with figures doing most of the explaining.
 
-A working draft. None of the values and citations has been checked against its
-primary source yet, and each is marked as unverified. Read them as leads. The
-website is not published yet.
+A working draft. Four entries have been checked against their primary sources:
+the Hubble tension, the muon's magnetic moment, the neutron lifetime and the
+measurement problem. In the others no value or citation has been checked yet,
+and each is marked as unverified: read them as leads. The website is not
+published yet.
 
 ## What is here
 

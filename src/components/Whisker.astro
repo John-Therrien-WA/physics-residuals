@@ -59,7 +59,7 @@ const anyUnverified = pts.some((p) => !p.verified);
   )}
   <div class="rows">
     {pts.map((p) => (
-      <div class="row" title={[p.note, p.source, p.verified ? 'checked against the source' : 'not yet checked against the source'].filter(Boolean).join(' · ')}>
+      <div class="row" title={[p.quoted && `Published as ${p.quoted}`, p.note, p.source, p.verified ? `checked against the source: ${p.checked.where}` : 'not yet checked against the source'].filter(Boolean).join(' · ')}>
         <div class="lab">
           {p.url ? <a href={p.url}>{p.label}</a> : p.label}
           <span class="val">{fmt(p)}{!p.verified && <span class="unv" title="Not yet checked against the primary source"> unverified</span>}</span>
@@ -89,7 +89,7 @@ const anyUnverified = pts.some((p) => !p.verified);
       <thead><tr><th>Determination</th><th>Value ({m.unit})</th><th>Method</th><th>Source</th><th>Checked</th></tr></thead>
       <tbody>
         {pts.map((p) => (
-          <tr><td>{p.label}</td><td>{fmt(p)}</td><td>{m.methods[p.method] ?? p.method}</td><td>{p.url ? <a href={p.url}>{p.source}</a> : p.source}</td><td>{p.verified ? 'yes' : 'no'}</td></tr>
+          <tr><td>{p.label}</td><td>{fmt(p)}{p.quoted && <span class="quoted">published as {p.quoted}</span>}</td><td>{m.methods[p.method] ?? p.method}</td><td>{p.url ? <a href={p.url}>{p.source}</a> : p.source}</td><td>{p.verified ? `${p.checked.on.toISOString().slice(0, 10)}, ${p.checked.where}` : 'no'}</td></tr>
         ))}
       </tbody>
     </table>
@@ -128,6 +128,7 @@ const anyUnverified = pts.some((p) => !p.verified);
     .track { min-height: 1.6rem; }
     .axis .lab, .wide-only { display: none; }
   }
+  .quoted { display: block; color: var(--text-2); font-size: 0.8rem; }
   details { margin-top: 0.75rem; font-size: 0.85rem; }
   summary { cursor: pointer; color: var(--text-2); }
   table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; display: block; overflow-x: auto; }

@@ -1,43 +1,64 @@
 quantity: Free neutron lifetime
 symbol: tau_n
 unit: s
-order: year
+order: listed
 methods:
   beam: Beam, counting decay protons
   bottle: Bottle, counting surviving neutrons
   pulsed: Pulsed beam, counting decay electrons
 points:
+  - label: Byrne et al., 1996
+    value: 889.2
+    err: 4.8
+    quoted: 889.2 ± 3.0 ± 3.8
+    method: beam
+    year: 1996
+    note: Taken from the Particle Data Group listing. The paper itself was not opened. The bar is the quadrature sum, computed by the atlas.
+    source: Particle Data Group listing, 2026
+    url: https://pdg.lbl.gov/encoder_listings/s017.pdf
+    verified: false
+  - label: NIST beam, 2013
+    value: 887.7
+    err: 2.3
+    quoted: 887.7 ± 1.2 (stat) ± 1.9 (sys)
+    method: beam
+    year: 2013
+    note: The combined uncertainty is the paper's own.
+    source: Yue et al., arXiv:1309.2623v2
+    url: https://arxiv.org/abs/1309.2623v2
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 1 and p. 3" }
   - label: J-PARC pulsed beam, 2024
     value: 877.2
-    err: 4.5
+    err_plus: 4.3
+    err_minus: 4.0
+    quoted: 877.2 ± 1.7 (stat) +4.0/-3.6 (sys)
     method: pulsed
     year: 2024
-    source: CERN Courier, The beam-bottle debate at PSI
-    url: https://cerncourier.com/a/the-beam-bottle-debate-at-psi/
-    verified: false
+    note: A preprint. The bar is the quadrature sum, computed by the atlas.
+    source: Fuwa et al., arXiv:2412.19519v1
+    url: https://arxiv.org/abs/2412.19519v1
+    verified: true
+    checked: { on: 2026-12-22, where: "v1, p. 1 and p. 4" }
   - label: UCNtau magnetic bottle, 2025
     value: 877.83
+    err_plus: 0.30
+    err_minus: 0.28
+    quoted: 877.83 ± 0.22 (stat) +0.20/-0.17 (sys)
     method: bottle
     year: 2025
-    note: Uncertainty reported only as under 0.3 s, so no bar is drawn.
-    source: Los Alamos National Laboratory news release
-    url: https://www.lanl.gov/media/news/0731-free-neutron-record
-    verified: false
-  - label: Beam average, as reported 2026
-    value: 888.1
-    err: 2.0
-    method: beam
-    year: 2026
-    note: An average of earlier experiments. The year is the date of the report.
-    source: CERN Courier, The beam-bottle debate at PSI
-    url: https://cerncourier.com/a/the-beam-bottle-debate-at-psi/
-    verified: false
-  - label: Magnetic bottle average, as reported 2026
-    value: 877.8
-    err: 0.3
+    note: The bar is the quadrature sum, computed by the atlas.
+    source: Musedinovic et al., Physical Review C 111, 045501
+    url: https://par.nsf.gov/servlets/purl/10609520
+    verified: true
+    checked: { on: 2026-12-22, where: "p. 1 and p. 10" }
+  - label: Average of eight bottle results, 2026
+    value: 878.3
+    err: 0.4
     method: bottle
     year: 2026
-    note: An average of earlier experiments. The year is the date of the report.
-    source: CERN Courier, The beam-bottle debate at PSI
-    url: https://cerncourier.com/a/the-beam-bottle-debate-at-psi/
-    verified: false
+    note: The Particle Data Group's own average, UCNtau included. The uncertainty is enlarged by a factor of 1.8 because the results scatter.
+    source: Particle Data Group listing, 2026
+    url: https://pdg.lbl.gov/encoder_listings/s017.pdf
+    verified: true
+    checked: { on: 2026-12-22, where: "listing printed 1 June 2026, p. 2 and p. 4" }

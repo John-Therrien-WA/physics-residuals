@@ -16,8 +16,12 @@ permanent identity and its URL. The schema that validates the front matter is
    five sigma" but never carries the values themselves.
 3. **Mark what has been checked.** `verified: true` on a reference, a
    measurement or the headline means someone opened the primary source and
-   confirmed the claim against it. Anything else stays `false` and the site
-   shows it as unverified. Never set `true` on trust.
+   confirmed the claim against it. It comes with `checked`: the day, and where
+   the claim stands (version and page), because later versions of a paper can
+   carry other values. A reference also says what it `supports`: the flag is
+   about that claim, not about the paper as a whole. The build fails when
+   either is missing. Anything else stays `false` and the site shows it as
+   unverified. Never set `true` on trust.
 4. **Say whose connection it is.** Each relation carries `provenance`:
    `literature` when a cited source draws the link, `editorial` when the atlas
    draws it. Editorial links are drawn dashed. A `parallels` link names, in its
@@ -55,7 +59,7 @@ propositions:
   - Second statement.
 headline:                            # optional: the one number people quote
   value: "about 6 sigma"
-  basis: Which two results it compares.
+  basis: Which two results it compares, and whose comparison it is.
   verified: false
 depends_on:                          # optional: assumptions the headline number rests on
   - The standard cosmological model holds between recombination and today.
@@ -73,8 +77,10 @@ relations:
     reference: Optional citation when provenance is literature.
 references:
   - label: Author, short title, year
-    url: https://arxiv.org/abs/0000.00000
-    verified: false
+    url: https://arxiv.org/abs/0000.00000v2     # the version that was read
+    supports: The claim in this entry that rests on it, in one sentence.
+    verified: true
+    checked: { on: 2026-12-22, where: "v2, p. 4" }   # PDF page; required with verified: true
 ---
 ```
 
@@ -132,9 +138,10 @@ reference_band:              # optional shaded band to compare against
 points:
   - label: Experiment or collaboration, year
     value: 73.2
-    err: 0.9                 # or err_plus / err_minus; omit for values without one
+    err: 0.9                 # total, or err_plus / err_minus; omit for values without one
+    quoted: 73.2 ± 0.7 (stat) ± 0.6 (sys)   # as printed, when err combines its parts in quadrature
     method: late
-    year: 2025
+    year: 2025               # year of the version cited
     note: Optional short note.
     source: Author, title or arXiv id
     url: https://arxiv.org/abs/0000.00000
